@@ -23,8 +23,8 @@ import (
 	"time"
 )
 
-const version = "31.5.0"
-const repo = "https://github.com/douglascorreacavasso/FABRICA-DE-REGRAS/releases/download/v" + version + "/"
+const version = "31.6.0"
+const repo = "https://github.com/douglascorreacavasso/F-brica-de-Regras/releases/download/v" + version + "/"
 
 var client = &http.Client{Timeout: 10 * time.Minute}
 var unavailable = errors.New("artefato indisponivel")
@@ -503,7 +503,7 @@ func recordActive(root, exe string) error {
 }
 func execute() (ret error) {
 	local := flag.String("local", "", "pasta com pacotes e SHA256SUMS.txt")
-	offline := flag.Bool("offline", false, "nao usa rede")
+	offline := flag.Bool("offline", true, "usa somente pacotes locais; rede apenas por opcao explicita --offline=false")
 	noLaunch := flag.Bool("no-launch", false, "verifica sem abrir")
 	verifyOnly := flag.Bool("verify-installed", false, "autoteste da versao ativa, sem rede")
 	selected := flag.String("exe", "", "caminho opcional para verificar executavel confiavel")

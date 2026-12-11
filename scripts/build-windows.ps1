@@ -24,7 +24,27 @@ if (-not ($native.nativo -and $native.small -and $native.big -and $native.shell_
 $iscc = Get-Command ISCC.exe -ErrorAction SilentlyContinue
 if ($iscc) { $compiler = $iscc.Source } else { $compiler = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe' }
 if (-not (Test-Path $compiler)) { throw 'Instale Inno Setup 6 antes de compilar.' }
-& $compiler instalador/setup.iss
+$version = (Get-Content VERSION -Raw -Encoding UTF8).Trim()
+if ($version -notmatch '^\d+\.\d+\.\d+
+Check-Exit
+$installer = Join-Path (Get-Location) 'releases\FabricaDeRegras-Setup-x64.exe'
+Compress-Archive -Path 'dist\FabricaDeRegras' -DestinationPath 'releases\FabricaDeRegras-Windows-x64-portable.zip' -Force
+$portable = Join-Path ([IO.Path]::GetTempPath()) ('mre-portable-' + [guid]::NewGuid())
+try {
+ Expand-Archive 'releases\FabricaDeRegras-Windows-x64-portable.zip' $portable
+ $r = Join-Path (Get-Location) 'releases\smoke-windows-portable.json'
+ $proc = Start-Process (Join-Path $portable 'FabricaDeRegras\FabricaDeRegras.exe') -ArgumentList @('--self-test',('"'+$r+'"')) -PassThru
+ if (-not $proc.WaitForExit(180000)) { $proc.Kill(); throw 'Timeout portable' }
+ $proc.Refresh()
+ if ($null -eq $proc.ExitCode -or $proc.ExitCode -ne 0 -or -not (Test-Path $r)) { throw 'Portable falhou' }
+ if (-not (Get-Content $r -Raw -Encoding UTF8 | ConvertFrom-Json).ok) {throw 'Portable sem aprovacao'}
+} finally { Remove-Item $portable -Recurse -Force -ErrorAction SilentlyContinue }
+if (-not (Test-Path $installer)) { throw 'Instalador não gerado' }
+$hash = (Get-FileHash $installer -Algorithm SHA256).Hash.ToLowerInvariant()
+Set-Content -Path 'releases/SHA256SUMS.txt' -Encoding ascii -Value "$hash  FabricaDeRegras-Setup-x64.exe"
+Write-Host "Instalador produzido em $installer"
+) { throw 'VERSION invalida' }
+& $compiler "/DMyAppVersion=$version" instalador/setup.iss
 Check-Exit
 $installer = Join-Path (Get-Location) 'releases\FabricaDeRegras-Setup-x64.exe'
 Compress-Archive -Path 'dist\FabricaDeRegras' -DestinationPath 'releases\FabricaDeRegras-Windows-x64-portable.zip' -Force

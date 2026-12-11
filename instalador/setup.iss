@@ -1,5 +1,7 @@
 ﻿#define MyAppName "Fábrica de Regras"
-#define MyAppVersion "31.5.0"
+#ifndef MyAppVersion
+#define MyAppVersion "31.6.0"
+#endif
 #define MyAppExe "FabricaDeRegras.exe"
 [Setup]
 AppId={{F15C0EEA-CE43-4C83-A212-7BF5728E3110}
@@ -24,8 +26,9 @@ WizardStyle=modern
 CloseApplications=yes
 [Languages]
 Name: "brazilianportuguese"; MessagesFile: "compiler:Languages\BrazilianPortuguese.isl"
+Name: "english"; MessagesFile: "compiler:Default.isl"
 [Tasks]
-Name: "desktopicon"; Description: "Criar atalho na área de trabalho"; Flags: unchecked
+Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; Flags: unchecked
 [Files]
 Source: "..\dist\FabricaDeRegras\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "..\README.md"; DestDir: "{app}\documentacao"; Flags: ignoreversion
@@ -36,4 +39,4 @@ Name: "{group}\Fábrica de Regras"; Filename: "{app}\{#MyAppExe}"; WorkingDir: "
 Name: "{group}\Desinstalar Fábrica de Regras"; Filename: "{uninstallexe}"
 Name: "{autodesktop}\Fábrica de Regras"; Filename: "{app}\{#MyAppExe}"; Tasks: desktopicon; WorkingDir: "{app}"; IconFilename: "{app}\{#MyAppExe}"; AppUserModelID: "DouglasCavasso.FabricaDeRegras.Desktop"
 [Run]
-Filename: "{app}\{#MyAppExe}"; Description: "Abrir Fábrica de Regras"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\{#MyAppExe}"; Description: "{cm:LaunchProgram,Fábrica de Regras}"; Flags: nowait postinstall skipifsilent

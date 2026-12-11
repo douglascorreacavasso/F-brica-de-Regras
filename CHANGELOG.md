@@ -1,5 +1,12 @@
 ## 31.6.0 — correção do instalador local
 
+## 31.6.0 — revisão de distribuição (11/12/2026)
+- Instalador existente também na raiz; aliases antigos passam a usar instalação e abertura reais.
+- Portal verifica disponibilidade HTTP, sem redirecionar para Release ausente; página e README em inglês, capturas históricas e matriz de homologação.
+- CI de candidatos, sem publicação de tag obsoleta; fonte do recuperador corrigida para o repositório real e offline por padrão.
+- Binário e motores 31.6.0 preservados. O run Windows anterior passou; homologação integral continua aberta.
+
+
 - Inclusão do instalador online Windows x64 real no ZIP; remoção do redirecionamento para Release inexistente.
 - Código embutido, launcher, perfis isolados, hash oficial de Python, testes e log local.
 - Portal com download relativo real e estado explícito de plataformas não homologadas.

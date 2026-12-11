@@ -2,13 +2,15 @@
 
 Aplicativo desktop de engenharia do conhecimento, idealizado e desenvolvido por **Douglas Corrêa Cavasso**, com apoio de ferramentas de IA. Contato: **douglas.cavasso@opet.edu.br**.
 
+[English](README.en.md) · [Página em inglês](index.en.html) · [Homologação atual](documentos/HOMOLOGACAO.md)
+
 ## Instalação direta no Windows
 
-[Baixar instalador Windows x64 online](downloads/Instalar-MRE-Windows-x64.exe) · [SHA-256](downloads/SHA256-Windows.txt) · [Página do projeto](index.html).
+[Baixar instalador Windows x64 online (candidato)](Instalar_Windows.exe) · [SHA-256](downloads/SHA256-Windows.txt) · [Página do projeto](index.html).
 
-Extraia o ZIP inteiro e execute `INSTALAR_WINDOWS.bat` ou abra diretamente o instalador EXE. Não precisa abrir GitHub, criar uma Release ou instalar Python manualmente. O instalador inclui o código do aplicativo e procura/prepara o runtime, instala bibliotecas de perfis completos e executa os testes antes de ativar. Necessita de internet para baixar componentes ausentes. `ABRIR_WINDOWS.bat` abre o aplicativo instalado e `VERIFICAR_WINDOWS.bat` repete o autoteste. [Manual de instalação](INSTALACAO.md) · [Verificação](VERIFICACAO.md).
+Extraia o ZIP inteiro e execute `Instalar_Windows.exe` na raiz ou `INSTALAR_WINDOWS.bat`. Não precisa abrir GitHub, criar uma Release ou instalar Python manualmente. O instalador inclui o código do aplicativo e procura/prepara o runtime, instala bibliotecas de perfis completos e executa os testes antes de ativar. Necessita de internet para baixar componentes ausentes. `ABRIR_WINDOWS.bat` abre o aplicativo instalado e `VERIFICAR_WINDOWS.bat` repete o autoteste. [Manual de instalação](INSTALACAO.md) · [Verificação](VERIFICACAO.md).
 
-**Estado real:** o EXE do instalador e o launcher nativo foram compilados para Windows x64; não são placeholders. O aplicativo executa localmente no ambiente Python isolado. Não foi executado em Windows real nesta rodada, nem tem assinatura de distribuição. Linux e macOS conservam os scripts de compilação nativa, mas não possuem instaladores completos homologados neste ZIP. Não há promessa de instalação universal.
+**Estado real:** o EXE do instalador e o launcher nativo foram compilados para Windows x64; não são placeholders. O aplicativo executa localmente no ambiente Python isolado. O binário existente foi instalado e verificado no runner Windows do GitHub (run 48803285730); não possui assinatura de distribuição e não foi homologado em instalação limpa de Windows 10/11 de usuário. Linux e macOS conservam os scripts de compilação nativa, mas não possuem instaladores completos homologados neste ZIP. Não há promessa de instalação universal.
 
 ## Objetivo e funcionalidades
 
@@ -42,4 +44,4 @@ A interpretação semântica profunda, causalidade, integração operacional com
 
 [Documentação para GitHub](docs/GITHUB.md) · [Arquitetura](docs/ARQUITETURA.md) · [Uso](docs/USO.md) · [Beta tester](docs/BETA_TESTER.md) · [Histórico](CHANGELOG.md) · [Direitos](DIREITOS.md).
 
-Nenhuma publicação automática foi realizada. O RAR original privado fica nos backups anteriores e não deve ser enviado ao GitHub. Esta versão continua candidata até homologação nativa.
+O código e o instalador online estão no repositório. Não há GitHub Release final. O RAR original privado fica nos backups anteriores e não deve ser enviado ao GitHub. Esta versão continua candidata até homologação integral.

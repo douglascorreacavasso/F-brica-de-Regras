@@ -1,5 +1,4 @@
 @echo off
-cd /d "%~dp0PROGRAMA"
-where py >nul 2>nul
-if errorlevel 1 (python -m pip install -r requirements-multimodal.txt) else (py -3 -m pip install -r requirements-multimodal.txt)
-pause
+rem Compatibilidade com atalhos antigos: nenhuma instalacao global de Python ou pip.
+call "%~dp0INSTALAR_WINDOWS.bat" %*
+exit /b %ERRORLEVEL%

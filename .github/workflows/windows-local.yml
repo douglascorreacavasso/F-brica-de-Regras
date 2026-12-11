@@ -4,6 +4,14 @@ on:
   push:
     paths:
       - 'instalador/local/**'
+      - 'Instalar_Windows.exe'
+      - 'downloads/Instalar-MRE-Windows-x64.exe'
+      - 'downloads/SHA256-Windows.txt'
+      - 'index.js'
+      - 'index.html'
+      - 'index.en.html'
+      - 'instalacao.html'
+      - 'scripts/test-portal.js'
       - 'scripts/build-local-windows.py'
       - 'PROGRAMA/**'
       - '.github/workflows/windows-local.yml'
@@ -15,10 +23,14 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/test-portal.js
       - name: Instalar e validar o binário entregue
         shell: pwsh
         run: |
-          $exe=Join-Path $PWD 'downloads\Instalar-MRE-Windows-x64.exe'
+          $exe=Join-Path $PWD 'Instalar_Windows.exe'
           $expected=((Get-Content downloads/SHA256-Windows.txt -Encoding ascii).Split(' ')[0]).ToLowerInvariant()
           if ((Get-FileHash $exe -Algorithm SHA256).Hash.ToLowerInvariant() -ne $expected) { throw 'Hash incorreto' }
           & $exe --no-launch
@@ -29,6 +41,13 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Falha na instalação do runtime privado' }
           & $exe --verify
           if ($LASTEXITCODE -ne 0) { throw 'Falha no autoteste com runtime privado' }
+      - name: Verificar interface pelo runtime efetivamente instalado
+        shell: pwsh
+        run: |
+          $base=Join-Path $env:LOCALAPPDATA 'FabricaDeRegras\instalacao-local'
+          $state=Get-Content (Join-Path $base 'ativo.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+          & $state.python -X utf8 (Join-Path $state.app 'PROGRAMA\test_interface_virtual.py')
+          if ($LASTEXITCODE -ne 0) { throw 'Falha na interface instalada' }
       - name: Recolher diagnóstico
         if: always()
         shell: pwsh

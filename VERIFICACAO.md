@@ -4,4 +4,4 @@ Execute `VERIFICAR_WINDOWS.bat` após instalar. O novo verificador usa a versão
 
 `downloads/SHA256-Windows.txt` contém o hash do EXE incluído. No PowerShell, compare com `Get-FileHash .\downloads\Instalar-MRE-Windows-x64.exe -Algorithm SHA256`.
 
-O processo online, o launcher e os atalhos ainda não foram executados em Windows nativo neste ambiente. A validação automatizada de Linux e os testes simulados são descritos em `docs/validacao-31.6/`. A versão não é homologada para distribuição final.
+O processo online e o autoteste instalado passaram no runner Windows do GitHub; o launcher normal, atalhos e instalação limpa de consumidor não foram homologados. Veja `documentos/HOMOLOGACAO.md`. A validação automatizada de Linux e os testes simulados são descritos em `docs/validacao-31.6/`. A versão não é homologada para distribuição final.

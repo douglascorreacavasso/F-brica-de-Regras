@@ -2,7 +2,16 @@ name: Distribuição desktop — compilação de candidata (sem publicação)
 on:
   workflow_dispatch:
   push:
-    tags: ['v31.5.0']
+    branches: [main]
+    paths:
+      - '.github/workflows/distribuicao.yml'
+      - 'scripts/build-*'
+      - 'scripts/test-installer.ps1'
+      - 'scripts/resolver_build.py'
+      - 'instalador/setup.iss'
+      - 'instalador/bootstrap/**'
+      - 'instalador/perfis/**'
+      - 'PROGRAMA/**'
 permissions:
   contents: read
 jobs:
@@ -52,6 +61,10 @@ jobs:
           architecture: ${{ matrix.arch }}
       - if: matrix.platform == 'linux'
         run: sudo apt-get update && sudo apt-get install -y xvfb xauth libgl1 libglib2.0-0
+      - name: Confirmar arquitetura nativa
+        shell: bash
+        run: |
+          python -c "import platform; a=platform.machine().lower(); assert a in ({'x64':['amd64','x86_64'],'arm64':['arm64','aarch64']}['${{ matrix.arch }}']), a"
       - run: python scripts/test_resolver_build.py
       - run: python scripts/resolver_build.py --python "${{ steps.python311.outputs.python-path }}" --python "${{ steps.python312.outputs.python-path }}"
       - if: matrix.platform == 'windows'

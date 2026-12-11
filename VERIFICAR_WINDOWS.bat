@@ -1,12 +1,14 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-if not exist "downloads\Instalar-MRE-Windows-x64.exe" (
- echo Instalador ausente. Extraia todos os arquivos do ZIP.
+set "SETUP=%~dp0Instalar_Windows.exe"
+if not exist "%SETUP%" set "SETUP=%~dp0downloads\Instalar-MRE-Windows-x64.exe"
+if not exist "%SETUP%" (
+ echo Instalador ausente. Extraia o pacote inteiro.
  pause
  exit /b 1
 )
-"downloads\Instalar-MRE-Windows-x64.exe" --verify
+"%SETUP%" --verify
 set "RESULT=%ERRORLEVEL%"
 pause
 exit /b %RESULT%

@@ -1,13 +1,6 @@
-name: Windows — validar e gerar instalador
+name: Windows — compilar candidato offline (manual, sem release)
 on:
   workflow_dispatch:
-    inputs:
-      publicar:
-        description: Publicar Release v31.2.0 (somente após os testes)
-        type: boolean
-        default: false
-  push:
-    tags: ['v31.2.0']
 permissions:
   contents: read
 jobs:
@@ -44,20 +37,3 @@ jobs:
           name: FabricaDeRegras-Windows-x64
           path: releases/*
           if-no-files-found: error
-  release:
-    needs: build
-    if: github.ref == 'refs/tags/v31.2.0' || (github.event_name == 'workflow_dispatch' && inputs.publicar)
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: FabricaDeRegras-Windows-x64
-          path: releases
-      - name: Publicar versão verificada
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-        run: |
-          gh release create v31.2.0 releases/* --target "$GITHUB_SHA" --title 'Fábrica de Regras 31.2.0' --notes 'Instalador Windows x64 sem assinatura digital. Testes automatizados executados no runner Windows. Consulte README e SHA256SUMS.txt.'

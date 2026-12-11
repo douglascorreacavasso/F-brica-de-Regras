@@ -1,0 +1,3 @@
+# Validação de distribuição 31.3.0
+
+Executado em Linux: 58/58 testes unitários/integração; teste gráfico completo via Xvfb; autoteste do código extraído do DEB usando o Python com dependências do ambiente (texto, PNG, WAV, FLAC, vídeo, SQLite, 8 cenários); construção e inspeção dpkg-deb; hash do pacote; links HTML, testes Node com DOM simulado, YAML estrutural, sintaxe Bash. Não equivale a teste de instalação via APT. A simulação APT local falhou porque quatro dependências não estavam disponíveis nos índices do contêiner; relatório preservado em RESULTADOS. Windows/Mac não compilados nem executados; CI criada para essa validação. Portal não homologado visualmente em navegadores reais nesta rodada. Sem novos ciclos de bancada; motores preservados.

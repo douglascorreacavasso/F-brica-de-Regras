@@ -1,0 +1,121 @@
+name: Distribuição desktop — compilação de candidata (sem publicação)
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v31.5.0']
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: windows-2025
+            platform: windows
+            arch: x64
+            bootstrap: Instalar-MRE-Windows-x64.exe
+          - runner: ubuntu-22.04
+            platform: linux
+            arch: x64
+            bootstrap: Instalar-MRE-Linux-x64
+          - runner: macos-15-intel
+            platform: macos
+            arch: x64
+            bootstrap: Instalar-MRE-macOS-x86_64
+          - runner: macos-15
+            platform: macos
+            arch: arm64
+            bootstrap: Instalar-MRE-macOS-arm64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24.x'
+          cache: false
+      - uses: actions/setup-python@v5
+        id: python311
+        continue-on-error: true
+        with:
+          python-version: '3.11'
+          architecture: ${{ matrix.arch }}
+      - uses: actions/setup-python@v5
+        id: python312
+        continue-on-error: true
+        with:
+          python-version: '3.12'
+          architecture: ${{ matrix.arch }}
+      - if: matrix.platform == 'linux'
+        run: sudo apt-get update && sudo apt-get install -y xvfb xauth libgl1 libglib2.0-0
+      - run: python scripts/test_resolver_build.py
+      - run: python scripts/resolver_build.py --python "${{ steps.python311.outputs.python-path }}" --python "${{ steps.python312.outputs.python-path }}"
+      - if: matrix.platform == 'windows'
+        shell: pwsh
+        run: |
+          & $env:MRE_BUILD_PYTHON PROGRAMA/test_interface_virtual.py
+          if ($LASTEXITCODE -ne 0) { throw 'Interface reprovada' }
+          if (-not (Get-Command ISCC.exe -ErrorAction SilentlyContinue) -and -not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) {
+            choco install innosetup --yes --no-progress
+            if ($LASTEXITCODE -ne 0) { throw 'Falha Inno Setup' }
+          }
+          ./scripts/build-windows.ps1 -SkipInstall
+          ./scripts/test-installer.ps1
+      - if: matrix.platform == 'linux'
+        run: |
+          xvfb-run -a "$MRE_BUILD_PYTHON" PROGRAMA/test_interface_virtual.py
+          bash scripts/build-linux-portable.sh
+      - if: matrix.platform == 'macos'
+        run: |
+          "$MRE_BUILD_PYTHON" PROGRAMA/test_interface_virtual.py
+          bash scripts/build-macos.sh
+      - name: Testar bootstrap e gerar executável nativo
+        shell: bash
+        working-directory: instalador/bootstrap
+        run: |
+          go test -v ./...
+          CGO_ENABLED=0 go build -trimpath -ldflags='-s -w' -o ../../releases/${{ matrix.bootstrap }} .
+      - name: Testar instalador de recuperação offline
+        shell: bash
+        run: |
+          python scripts/manifest_release.py releases
+          if [ '${{ matrix.platform }}' = linux ]; then
+            xvfb-run -a ./releases/${{ matrix.bootstrap }} --offline --local "$PWD/releases" --no-launch
+          else
+            ./releases/${{ matrix.bootstrap }} --offline --local "$PWD/releases" --no-launch
+          fi
+          rm releases/SHA256SUMS.txt
+          cp build/perfis/tentativas.json releases/perfis-${{ matrix.platform }}-${{ matrix.arch }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-${{ matrix.platform }}-${{ matrix.arch }}
+          path: releases/*
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: logs-${{ matrix.platform }}-${{ matrix.arch }}
+          path: build/perfis/tentativas.json
+          if-no-files-found: warn
+  consolidar-candidata:
+    needs: native
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: desktop-*
+          path: releases
+          merge-multiple: true
+      - run: python scripts/manifest_release.py releases --complete
+      - uses: actions/upload-artifact@v4
+        with:
+          name: candidata-multiplataforma-NAO-HOMOLOGADA
+          path: releases/*
+          if-no-files-found: error

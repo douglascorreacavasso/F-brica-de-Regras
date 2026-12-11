@@ -8,7 +8,7 @@ Você não precisa saber programar nem ter dados próprios. A Fábrica de Regras
 
 ## Primeiro acesso
 
-1. Abra a versão instalada `FabricaDeRegras.exe` pelo menu Iniciar. Se estiver usando o código-fonte, use `ABRIR_FABRICA.bat` após instalar dependências; o executável nativo precisa ser compilado antes de estar disponível em Releases.
+1. Abra a versão instalada `FabricaDeRegras.exe` pelo menu Iniciar. Se estiver usando o código-fonte, use `desenvolvimento/ABRIR_FABRICA.bat` após instalar dependências; o executável nativo precisa ser compilado antes de estar disponível em Releases.
 2. Verifique se a tela inicial abre diretamente em **Analisar arquivos**, com o botão **Importar e analisar**, menu lateral e ícone violeta/dourado. Não deve abrir a aula automaticamente. Os botões **Como funciona?** e **Modo aula** ficam no cabeçalho. Na versão instalada, observe também o ícone da barra de tarefas. Caso veja o ícone Python, confirme se abriu pelo executável instalado, não por um atalho antigo do Python. Desafixe o atalho antigo e fixe o aplicativo correto se necessário.
 3. Clique em **Modo aula** no cabeçalho. O botão **Como funciona?** abre um guia independente; **Voltar ao programa** retorna à área de trabalho anterior. Use **Salvar dados do exemplo** se quiser conferir o arquivo original ou importá-lo manualmente (a importação manual grava na base real). O laboratório usa dados fictícios gerados localmente e um banco temporário separado; não altera as análises reais.
 4. Leia objetivo, cenário e resultado esperado. Clique em **Executar cenário**. Compare a verificação automática e os dados reais exibidos.

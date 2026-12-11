@@ -1,0 +1,29 @@
+?   	mre.local/setup/cmd/launcher	[no test files]
+=== RUN   TestDownloadRetryAndIntegrity
+--- PASS: TestDownloadRetryAndIntegrity (0.01s)
+=== RUN   TestUnpack
+--- PASS: TestUnpack (0.02s)
+=== RUN   TestFallbackAndRollback
+--- PASS: TestFallbackAndRollback (0.07s)
+=== RUN   TestIncompleteSmokeRejected
+--- PASS: TestIncompleteSmokeRejected (0.00s)
+=== RUN   TestProcessExitCodeAndTimeout
+--- PASS: TestProcessExitCodeAndTimeout (0.11s)
+=== RUN   TestChildProcess
+--- PASS: TestChildProcess (0.00s)
+=== RUN   TestEmbeddedApplicationReal
+
+>>> /opt/pyvenv/bin/python ["-X" "utf8" "-m" "unittest" "test_evidencia" "test_descoberta" "test_fabrica_v29" "test_motores_v28_1" "test_laboratorio"]
+..........................................................
+----------------------------------------------------------------------
+Ran 58 tests in 0.775s
+
+OK
+
+>>> /opt/pyvenv/bin/python ["-X" "utf8" "/tmp/TestEmbeddedApplicationReal1901799314/001/PROGRAMA/desktop.py" "--self-test" "/tmp/TestEmbeddedApplicationReal1901799314/001/autoteste.json"]
+
+>>> /opt/pyvenv/bin/python ["-X" "utf8" "/tmp/TestEmbeddedApplicationReal1901799314/001/PROGRAMA/test_interface_virtual.py"]
+GUI: abertura direta na análise, ajuda/aula opcionais, retorno à tela anterior, análise durante ajuda, preservação de sessão, biblioteca, histórico, exportação, oito cenários, relatório e isolamento OK
+--- PASS: TestEmbeddedApplicationReal (6.88s)
+PASS
+ok  	mre.local/setup/cmd/setup	7.086s

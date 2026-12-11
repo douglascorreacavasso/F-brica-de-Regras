@@ -1,0 +1,42 @@
+=== RUN   TestPlatforms
+--- PASS: TestPlatforms (0.00s)
+=== RUN   TestLocalAndCorrupt
+2026-12-11T13:12:45Z SHA-256 validado: test.zip
+--- PASS: TestLocalAndCorrupt (0.00s)
+=== RUN   TestHTTPRecovery
+2026-12-11T13:12:45Z Download SHA256SUMS.txt, tentativa 1
+2026-12-11T13:12:45Z Download a.zip, tentativa 1
+2026-12-11T13:12:45Z Download a.zip, tentativa 2
+2026-12-11T13:12:45Z Download a.zip, tentativa 3
+2026-12-11T13:12:45Z SHA-256 validado: a.zip
+--- PASS: TestHTTPRecovery (0.00s)
+=== RUN   TestHTTPPermanentAndCorrupt
+=== RUN   TestHTTPPermanentAndCorrupt/403
+2026-12-11T13:12:45Z Download x, tentativa 1
+=== RUN   TestHTTPPermanentAndCorrupt/404
+2026-12-11T13:12:45Z Download x, tentativa 1
+=== RUN   TestHTTPPermanentAndCorrupt/410
+2026-12-11T13:12:45Z Download x, tentativa 1
+=== RUN   TestHTTPPermanentAndCorrupt/429
+2026-12-11T13:12:45Z Download x, tentativa 1
+2026-12-11T13:12:45Z Download x, tentativa 2
+2026-12-11T13:12:45Z Download x, tentativa 3
+=== RUN   TestHTTPPermanentAndCorrupt/500
+2026-12-11T13:12:45Z Download x, tentativa 1
+2026-12-11T13:12:45Z Download x, tentativa 2
+2026-12-11T13:12:45Z Download x, tentativa 3
+=== RUN   TestHTTPPermanentAndCorrupt/200
+2026-12-11T13:12:45Z Download x, tentativa 1
+--- PASS: TestHTTPPermanentAndCorrupt (0.01s)
+    --- PASS: TestHTTPPermanentAndCorrupt/403 (0.00s)
+    --- PASS: TestHTTPPermanentAndCorrupt/404 (0.00s)
+    --- PASS: TestHTTPPermanentAndCorrupt/410 (0.00s)
+    --- PASS: TestHTTPPermanentAndCorrupt/429 (0.00s)
+    --- PASS: TestHTTPPermanentAndCorrupt/500 (0.00s)
+    --- PASS: TestHTTPPermanentAndCorrupt/200 (0.00s)
+=== RUN   TestManifestAndPaths10000
+--- PASS: TestManifestAndPaths10000 (0.07s)
+=== RUN   TestZip
+--- PASS: TestZip (0.00s)
+PASS
+ok  	mrebootstrap	(cached)

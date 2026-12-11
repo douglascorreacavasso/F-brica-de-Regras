@@ -1,0 +1,22 @@
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Solving dependencies...
+Some packages could not be installed. This may mean that you have
+requested an impossible situation or if you are using the unstable
+distribution that some required packages have not yet been created
+or been moved out of Incoming.
+The following information may help to resolve the situation:
+
+The following packages have unmet dependencies:
+ fabrica-de-regras : Depends: python3-scipy but it is not installable
+                     Depends: python3-pil but it is not installable
+                     Depends: python3-opencv but it is not installable
+                     Depends: python3-soundfile but it is not installable
+E: Unable to correct problems, you have held broken packages.
+E: The following information from --solver 3.0 may provide additional context:
+   Unable to satisfy dependencies. Reached two conflicting decisions:
+   1. fabrica-de-regras:amd64=31.3.0 is selected for install
+   2. fabrica-de-regras:amd64 Depends python3-scipy
+      but none of the choices are installable:
+      [no choices]

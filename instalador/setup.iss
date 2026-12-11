@@ -1,5 +1,5 @@
 ﻿#define MyAppName "Fábrica de Regras"
-#define MyAppVersion "31.2.0"
+#define MyAppVersion "31.5.0"
 #define MyAppExe "FabricaDeRegras.exe"
 [Setup]
 AppId={{F15C0EEA-CE43-4C83-A212-7BF5728E3110}

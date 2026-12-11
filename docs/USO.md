@@ -10,7 +10,7 @@
 
 ## Desenvolvimento local (sem instalador)
 
-Python 3.11 x64 recomendado; conexão à internet na instalação das dependências; análise posterior local. Na raiz do projeto, execute `INSTALAR_DEPENDENCIAS.bat` e `ABRIR_FABRICA.bat`. No Linux, Tk pode precisar de instalação pelo gerenciador de pacotes (`python3-tk` em distribuições Debian/Ubuntu); `python3 -m pip install -r PROGRAMA/requirements-multimodal.txt` em um ambiente virtual, depois `sh abrir_fabrica.sh`.
+Python 3.11 x64 recomendado; conexão à internet na instalação das dependências; análise posterior local. Na raiz do projeto, execute `desenvolvimento/INSTALAR_DEPENDENCIAS.bat` e `desenvolvimento/ABRIR_FABRICA.bat`. No Linux, Tk pode precisar de instalação pelo gerenciador de pacotes (`python3-tk` em distribuições Debian/Ubuntu); `python3 -m pip install -r PROGRAMA/requirements-multimodal.txt` em um ambiente virtual, depois `sh desenvolvimento/abrir_fabrica.sh`.
 
 ## Primeira análise
 
@@ -50,3 +50,7 @@ Contato: douglas.cavasso@opet.edu.br.
 ## MRE 31.2.0 — Central de trabalho e modo aula
 
 Consulte [Guia do beta tester](BETA_TESTER.md). A tela inicial é **Analisar arquivos**: pode importar e trabalhar imediatamente. O cabeçalho possui **Como funciona?** para consultar o guia de uso e **Modo aula** para testar com exemplos. Nenhum desses modos é obrigatório. **Voltar ao programa** restaura a tela anterior, preservando os resultados da sessão. Na análise, arraste o divisor entre a tabela e os detalhes para ajustar o espaço. O laboratório executa oito cenários sintéticos em banco temporário, exibe a expectativa e o resultado real, recebe avaliação manual e exporta relatório próprio. O progresso da sessão deve ser exportado antes de fechar.
+
+## Correção do ícone (31.2.1)
+
+Após compilar e instalar o novo EXE, feche a versão anterior, desafixe o atalho antigo do Python e abra **Fábrica de Regras** pelo menu Iniciar. Confira título, barra de tarefas e minimize/restaure. O BAT é um modo de desenvolvimento quando não existe EXE compilado. A base em `%USERPROFILE%\.fabrica_regras` é preservada.

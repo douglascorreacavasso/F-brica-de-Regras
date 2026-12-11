@@ -1,0 +1,94 @@
+=== RUN   TestPlatforms
+--- PASS: TestPlatforms (0.00s)
+=== RUN   TestLocalAndCorrupt
+2026-12-11T13:38:01Z SHA-256 validado: test.zip
+--- PASS: TestLocalAndCorrupt (0.00s)
+=== RUN   TestHTTPRecovery
+2026-12-11T13:38:01Z Download SHA256SUMS.txt, tentativa 1
+2026-12-11T13:38:01Z Download a.zip, tentativa 1
+2026-12-11T13:38:01Z Download a.zip, tentativa 2
+2026-12-11T13:38:01Z Download a.zip, tentativa 3
+2026-12-11T13:38:01Z SHA-256 validado: a.zip
+--- PASS: TestHTTPRecovery (0.00s)
+=== RUN   TestHTTPPermanentAndCorrupt
+=== RUN   TestHTTPPermanentAndCorrupt/403
+2026-12-11T13:38:01Z Download x, tentativa 1
+=== RUN   TestHTTPPermanentAndCorrupt/404
+2026-12-11T13:38:01Z Download x, tentativa 1
+=== RUN   TestHTTPPermanentAndCorrupt/410
+2026-12-11T13:38:01Z Download x, tentativa 1
+=== RUN   TestHTTPPermanentAndCorrupt/429
+2026-12-11T13:38:01Z Download x, tentativa 1
+2026-12-11T13:38:01Z Download x, tentativa 2
+2026-12-11T13:38:01Z Download x, tentativa 3
+=== RUN   TestHTTPPermanentAndCorrupt/500
+2026-12-11T13:38:01Z Download x, tentativa 1
+2026-12-11T13:38:01Z Download x, tentativa 2
+2026-12-11T13:38:01Z Download x, tentativa 3
+=== RUN   TestHTTPPermanentAndCorrupt/200
+2026-12-11T13:38:01Z Download x, tentativa 1
+--- PASS: TestHTTPPermanentAndCorrupt (0.01s)
+    --- PASS: TestHTTPPermanentAndCorrupt/403 (0.00s)
+    --- PASS: TestHTTPPermanentAndCorrupt/404 (0.00s)
+    --- PASS: TestHTTPPermanentAndCorrupt/410 (0.00s)
+    --- PASS: TestHTTPPermanentAndCorrupt/429 (0.00s)
+    --- PASS: TestHTTPPermanentAndCorrupt/500 (0.00s)
+    --- PASS: TestHTTPPermanentAndCorrupt/200 (0.00s)
+=== RUN   TestManifestAndPaths10000
+--- PASS: TestManifestAndPaths10000 (0.07s)
+=== RUN   TestZip
+--- PASS: TestZip (0.00s)
+=== RUN   TestTarRecovery
+=== RUN   TestTarRecovery/regular
+=== RUN   TestTarRecovery/relative_internal_link
+=== RUN   TestTarRecovery/escape
+=== RUN   TestTarRecovery/absolute
+=== RUN   TestTarRecovery/escape_link
+=== RUN   TestTarRecovery/link_parent
+=== RUN   TestTarRecovery/cycle
+=== RUN   TestTarRecovery/dangling
+=== RUN   TestTarRecovery/hardlink
+=== RUN   TestTarRecovery/duplicate
+=== RUN   TestTarRecovery/case_collision
+=== RUN   TestTarRecovery/reserved
+--- PASS: TestTarRecovery (0.01s)
+    --- PASS: TestTarRecovery/regular (0.00s)
+    --- PASS: TestTarRecovery/relative_internal_link (0.00s)
+    --- PASS: TestTarRecovery/escape (0.00s)
+    --- PASS: TestTarRecovery/absolute (0.00s)
+    --- PASS: TestTarRecovery/escape_link (0.00s)
+    --- PASS: TestTarRecovery/link_parent (0.00s)
+    --- PASS: TestTarRecovery/cycle (0.00s)
+    --- PASS: TestTarRecovery/dangling (0.00s)
+    --- PASS: TestTarRecovery/hardlink (0.00s)
+    --- PASS: TestTarRecovery/duplicate (0.00s)
+    --- PASS: TestTarRecovery/case_collision (0.00s)
+    --- PASS: TestTarRecovery/reserved (0.00s)
+=== RUN   TestZipUnixLink
+=== RUN   TestZipUnixLink/a
+=== RUN   TestZipUnixLink/../../outside
+=== RUN   TestZipUnixLink/missing
+--- PASS: TestZipUnixLink (0.00s)
+    --- PASS: TestZipUnixLink/a (0.00s)
+    --- PASS: TestZipUnixLink/../../outside (0.00s)
+    --- PASS: TestZipUnixLink/missing (0.00s)
+=== RUN   TestTarTruncated
+--- PASS: TestTarTruncated (0.00s)
+=== RUN   TestExtractionBudget
+--- PASS: TestExtractionBudget (0.00s)
+=== RUN   TestRollback
+=== RUN   TestRollback/ok
+=== RUN   TestRollback/stage-error
+=== RUN   TestRollback/final-error
+=== RUN   TestRollback/fake-report
+=== RUN   TestRollback/missing-report
+--- PASS: TestRollback (0.02s)
+    --- PASS: TestRollback/ok (0.01s)
+    --- PASS: TestRollback/stage-error (0.00s)
+    --- PASS: TestRollback/final-error (0.00s)
+    --- PASS: TestRollback/fake-report (0.00s)
+    --- PASS: TestRollback/missing-report (0.00s)
+=== RUN   TestExtraPathVariants
+--- PASS: TestExtraPathVariants (0.00s)
+PASS
+ok  	mrebootstrap	(cached)

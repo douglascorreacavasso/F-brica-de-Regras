@@ -17,5 +17,5 @@ class TestDescoberta(unittest.TestCase):
     def test_integracao(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/'e.json';p.write_text(json.dumps([dict(caso=str(i),atividade=a,ordem=j) for i in range(5) for j,a in enumerate('AB')]))
-            a=analisar(p);self.assertTrue(any(r['tipo']=='sequencia_observada' for r in a['regras']));b=Banco(Path(d)/'b.db');b.salvar(a);b.exportar(Path(d)/'out.json');self.assertFalse(json.loads((Path(d)/'out.json').read_text())['autorizacao_automatica'])
+            a=analisar(p);self.assertTrue(any(r['tipo']=='sequencia_observada' for r in a['regras']));b=Banco(Path(d)/'b.db');b.salvar(a);b.exportar(Path(d)/'out.json');self.assertFalse(json.loads((Path(d)/'out.json').read_text(encoding="utf-8"))['autorizacao_automatica'])
 if __name__=='__main__':unittest.main()

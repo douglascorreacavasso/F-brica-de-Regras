@@ -1,0 +1,2 @@
+downloads/Instalar-MRE-Windows-x64.exe:  PE32+ executable for MS Windows 6.01 (console), x86-64, 9 sections
+instalador/local/cmd/setup/launcher.exe: PE32+ executable for MS Windows 6.01 (GUI), x86-64, 9 sections

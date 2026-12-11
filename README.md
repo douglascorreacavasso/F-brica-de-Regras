@@ -1,75 +1,45 @@
-# Fábrica de Regras — MRE 31.2.0
+# Fábrica de Regras — MRE 31.6.0
 
-![Identidade visual](assets/icone.png)
+Aplicativo desktop de engenharia do conhecimento, idealizado e desenvolvido por **Douglas Corrêa Cavasso**, com apoio de ferramentas de IA. Contato: **douglas.cavasso@opet.edu.br**.
 
-**Idealização, desenvolvimento e responsabilidade do projeto: Douglas Corrêa Cavasso.**  
-**Contato:** [douglas.cavasso@opet.edu.br](mailto:douglas.cavasso@opet.edu.br).  
-Projeto independente de engenharia de conhecimento, concebido para futura integração com a memória e o grafo do NERAEL. Desenvolvimento assistido por ferramentas de IA; referências e componentes históricos preservados.
+## Instalação direta no Windows
 
-## O que é e para que serve
+[Baixar instalador Windows x64 online](downloads/Instalar-MRE-Windows-x64.exe) · [SHA-256](downloads/SHA256-Windows.txt) · [Página do projeto](index.html).
 
-A Fábrica de Regras identifica padrões, induz hipóteses lógicas, avalia condições, encontra relações e restrições temporais e organiza candidatos a conhecimento em um banco local. O objetivo é transformar dados heterogêneos em regras explicáveis e reutilizáveis, com evidências e governança, para programas próprios ou para a memória do NERAEL. Não precisa do NERAEL, de servidor remoto nem de conta para executar a análise local. O programa não executa automaticamente as regras descobertas no NERAEL. Uma regularidade observada não prova causalidade nem validade universal.
+Extraia o ZIP inteiro e execute `INSTALAR_WINDOWS.bat` ou abra diretamente o instalador EXE. Não precisa abrir GitHub, criar uma Release ou instalar Python manualmente. O instalador inclui o código do aplicativo e procura/prepara o runtime, instala bibliotecas de perfis completos e executa os testes antes de ativar. Necessita de internet para baixar componentes ausentes. `ABRIR_WINDOWS.bat` abre o aplicativo instalado e `VERIFICAR_WINDOWS.bat` repete o autoteste. [Manual de instalação](INSTALACAO.md) · [Verificação](VERIFICACAO.md).
 
-## Download e instalação
+**Estado real:** o EXE do instalador e o launcher nativo foram compilados para Windows x64; não são placeholders. O aplicativo executa localmente no ambiente Python isolado. Não foi executado em Windows real nesta rodada, nem tem assinatura de distribuição. Linux e macOS conservam os scripts de compilação nativa, mas não possuem instaladores completos homologados neste ZIP. Não há promessa de instalação universal.
 
-Abra [a página inicial](index.html) e [a página de instalação](instalacao.html). Na versão publicada, use **Releases** do repositório e procure `FabricaDeRegras-Setup-x64.exe` e `SHA256SUMS.txt`. A automação está pronta, mas este pacote de código-fonte **não contém o instalador compilado**. O mantenedor precisa executar o workflow Windows antes de anunciar o download. Não é necessário Python na máquina do usuário final quando o instalador validado estiver publicado.
+## Objetivo e funcionalidades
 
-Windows 10/11 x64 (homologação real pendente), instalação por usuário, menu Iniciar e atalho opcional. O instalador ainda não possui assinatura digital. Confira a procedência e o hash; não desative proteções de segurança. A instalação e desinstalação não apagam a base do usuário, localizada em `%USERPROFILE%\.fabrica_regras\regras.sqlite`.
+Descobrir, organizar, validar e evoluir regras reutilizáveis a partir de dados locais, independentemente do NERAEL, permitindo futura exportação de conhecimento para sua memória/grafo. A fábrica não é um serviço web.
 
-### Executar a partir do código (alternativa de desenvolvimento)
+- Indução de regras proposicionais, condicionais textuais e limiares numéricos.
+- Grafos: composição de relações, inferência de alcance, identidades e restrições.
+- Eventos: sucessões por caso, precedência, resposta e contraexemplos.
+- Entrada multimodal: texto, CSV/JSON, imagens, WAV/FLAC e vídeo, com perfis técnicos e hipóteses limitadas.
+- SQLite persistente, evidências, versionamento, governança, exportação JSON de regras candidatas.
+- Interface violeta/dourada, análise imediata, biblioteca, histórico, visão geral; botões opcionais Como funciona? e Modo aula. Oito cenários didáticos em base temporária.
 
-Requer Python 3.10+ (recomendado 3.11 x64) e Tk. No Windows, execute `INSTALAR_DEPENDENCIAS.bat` e `ABRIR_FABRICA.bat`. No Linux, instale as dependências e Tk do sistema e execute `sh abrir_fabrica.sh`. Consulte [instalação e uso](docs/USO.md).
+A interpretação semântica profunda, causalidade, integração operacional com NERAEL e homologação multiplataforma completa ainda não foram concluídas. Candidatos não são autorizações. Os resultados históricos de testes programáticos não provam ausência de defeitos.
 
-### Publicar o executável
+## Organização
 
-Consulte [publicação no GitHub](docs/GITHUB.md). O workflow **Windows — validar e gerar instalador** compila em runner Windows, executa regressões, verifica mídia e Tk dentro do pacote congelado, instala e desinstala silenciosamente em diretório temporário, produz hash e disponibiliza artefato. A publicação de Release é opcional (ou acionada pela tag `v31.2.0`); falha em qualquer teste impede a etapa de release.
+- `index.html`, `index.js`, `instalacao.html`: portal estático, com download relativo existente; não depende de GitHub Releases.
+- `INSTALAR_WINDOWS.bat`, `ABRIR_WINDOWS.bat`, `VERIFICAR_WINDOWS.bat`: entrada do usuário.
+- `downloads/`: instalador Windows real e hash, recuperador Linux histórico (não é pacote completo).
+- `PROGRAMA/`: motores, interface, testes, registros históricos.
+- `instalador/local/`: fonte Go do instalador e do launcher, payload gerado.
+- `instalador/bootstrap/`: recuperador da distribuição portátil anterior.
+- `scripts/`: build, testes e rotinas de publicação.
+- `.github/workflows/`: validação Windows e compilação nativa de candidatas.
+- `docs/`: arquitetura, manuais, relatórios, fontes e documentação histórica.
+- `assets/`, `exemplos/`, `original_mcr/`: ícones, dados didáticos e módulos preservados.
 
-## Capacidades atuais
+## Desenvolvimento e homologação
 
-| Dados | Resultado possível |
-|---|---|
-| TXT, MD, LOG | Condicionais explícitas e hipóteses textuais |
-| CSV, JSON, JSONL | Regularidades estruturais, indução proposicional e numérica quando aplicável |
-| JSON de grafo | Integridade de identidade e arestas, composição de relações e alcance |
-| Eventos estruturados | Sucessões por caso, resposta e precedência |
-| PNG, JPEG, BMP, WebP | Perfil técnico e estatísticas visuais |
-| WAV, FLAC, MP3, OGG | Metadados e amostra acústica (decodificação conforme codec) |
-| MP4, AVI, MOV, MKV, WebM | Metadados e mudanças visuais em até 12 quadros (conforme codec) |
+`python scripts/build-local-windows.py` gera o EXE online com Go e ícone incorporado. `node scripts/test-portal.js` verifica o portal. `cd instalador/local && go test -v ./...` executa testes de recuperação. Os motores podem ser testados com as dependências apropriadas: em `PROGRAMA/`, `python -X utf8 -m unittest test_evidencia test_descoberta test_fabrica_v29 test_motores_v28_1 test_laboratorio`.
 
-O aplicativo abre diretamente em **Analisar arquivos**, com biblioteca, histórico e visão geral na lateral. **Como funciona?** e **Modo aula** são dois botões independentes no cabeçalho, inteiramente opcionais. **Voltar ao programa** retorna à área de trabalho anterior sem apagar a sessão. O laboratório contém oito cenários sintéticos executáveis, comparação esperada/real, avaliação humana e exportação de relatório separado da base real. Os motores MRE, MFO, MRC, MCR e metacognição são preservados; nem todas as funções de biblioteca estão expostas na interface. A análise de imagem, áudio e vídeo é técnica/amostral, não compreensão semântica profunda. Não há fusão semântica multimodal completa, integração operacional com NERAEL ou descoberta causal comprovada.
+[Documentação para GitHub](docs/GITHUB.md) · [Arquitetura](docs/ARQUITETURA.md) · [Uso](docs/USO.md) · [Beta tester](docs/BETA_TESTER.md) · [Histórico](CHANGELOG.md) · [Direitos](DIREITOS.md).
 
-## Fluxo e segurança dos dados
-
-Identificação → extração de características → indução e validação → candidatos com evidências → SQLite → exportação `nerael.rules.candidates/1`. O campo `autorizacao_automatica` é falso. A base guarda resultados e referências de origem; exportações podem revelar informações presentes nos arquivos analisados. Não publique dados reais sem revisão. O software limita o tamanho de arquivo a 64 MiB e conjuntos tabulares a até 10 mil registros conforme o caminho de ingestão; outros limites e avisos estão na documentação histórica.
-
-## Estrutura
-
-```text
-index.html / instalacao.html   Portal e guia de download
-README.md                     Entrada da documentação
-PROGRAMA/                     Motores, interface, testes, resultados
-assets/                       Identidade visual SVG, PNG, ICO e site
-instalador/                   Inno Setup e dependências de build
-scripts/                      Compilação e testes Windows
-.github/workflows/            Automação de build e publicação
-exemplos/                     Dados sintéticos para começar
-docs/                         Uso, arquitetura, publicação e histórico
-original_mcr/                 Componente recuperado, histórico preservado
-ORIGINAL_INTEGRAL/            Backup integral privado (ignorado pelo Git)
-```
-
-## Validação e evolução
-
-A MRE 31 registrou 100.000 ciclos, 17 verificadores programáticos por ciclo, 1.700.000 verificações aprovadas e 56 testes unitários/de integração aprovados. São registros da versão anterior, não certificação de ausência de bugs nem agentes LLM independentes. A atualização 31.2.0 prioriza o trabalho real ao abrir, separa ajuda e aula sob demanda e melhora o design e o painel redimensionável; motores centrais e identidade da barra de tarefas preservados. Veja [validação](docs/VALIDACAO.md) e [histórico MRE 31](docs/historico/LEIA_ME_V31.md).
-
-## Documentação
-
-- [Guia passo a passo do beta tester](docs/BETA_TESTER.md)
-- [Uso, formatos, exemplos e recuperação](docs/USO.md)
-- [Arquitetura, integração e limitações](docs/ARQUITETURA.md)
-- [Publicação e instalador Windows](docs/GITHUB.md)
-- [Validação e reprodução](docs/VALIDACAO.md)
-- [Histórico e pesquisa](docs/historico/LEIA_ME_V31.md)
-- [Autoria e direitos](DIREITOS.md)
-
-Não foi selecionada licença de distribuição do código pelo autor. A publicação do repositório não equivale a autorização irrestrita de uso ou redistribuição. Confira as licenças dos componentes de terceiros antes de tornar o projeto público.
+Nenhuma publicação automática foi realizada. O RAR original privado fica nos backups anteriores e não deve ser enviado ao GitHub. Esta versão continua candidata até homologação nativa.

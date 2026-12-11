@@ -1,0 +1,21 @@
+2026-12-11T13:40:43Z Instalacao 31.5.0 linux/amd64; diagnostico /tmp/MRE instalação 8jz90qlm/Usuário teste/FabricaDeRegras/diagnostico-1294052767
+2026-12-11T13:40:43Z SHA-256 validado: FabricaDeRegras-Linux-x64-portable.tar.gz
+2026-12-11T13:40:45Z INSTALACAO VERIFICADA: /tmp/MRE instalação 8jz90qlm/Usuário teste/FabricaDeRegras/v31.5.0-4198337539/FabricaDeRegras/FabricaDeRegras
+2026-12-11T13:40:45Z Instalacao 31.5.0 linux/amd64; diagnostico /tmp/MRE instalação 8jz90qlm/Usuário teste/FabricaDeRegras/diagnostico-3546193089
+2026-12-11T13:40:46Z VERIFICACAO APROVADA: /tmp/MRE instalação 8jz90qlm/Usuário teste/FabricaDeRegras/v31.5.0-4198337539/FabricaDeRegras/FabricaDeRegras
+2026-12-11T13:40:46Z Instalacao 31.5.0 linux/amd64; diagnostico /tmp/MRE instalação 8jz90qlm/Usuário teste/FabricaDeRegras/diagnostico-1137119177
+2026-12-11T13:40:46Z SHA-256 validado: FabricaDeRegras-Linux-x64-portable.tar.gz
+2026-12-11T13:40:49Z INSTALACAO VERIFICADA: /tmp/MRE instalação 8jz90qlm/Usuário teste/FabricaDeRegras/v31.5.0-2075889078/FabricaDeRegras/FabricaDeRegras
+2026-12-11T13:40:49Z Instalacao 31.5.0 linux/amd64; diagnostico /tmp/MRE instalação 8jz90qlm/Usuário teste/FabricaDeRegras/diagnostico-682659188
+2026-12-11T13:40:49Z Falha: integridade invalida; interrompido
+Falha: integridade invalida; interrompido
+2026-12-11T13:40:49Z Instalacao 31.5.0 linux/amd64; diagnostico /tmp/MRE instalação 8jz90qlm/Usuário teste/FabricaDeRegras/diagnostico-1142098178
+2026-12-11T13:40:49Z Falha: artefato indisponivel
+Falha: artefato indisponivel
+2026-12-11T13:40:49Z Instalacao 31.5.0 linux/amd64; diagnostico /tmp/MRE instalação 8jz90qlm/Usuário teste/FabricaDeRegras/diagnostico-1580287012
+2026-12-11T13:40:49Z SHA-256 validado: FabricaDeRegras-Linux-x64-portable.tar.gz
+2026-12-11T13:40:49Z Falha: exit status 1
+Falha: exit status 1
+2026-12-11T13:40:49Z Instalacao 31.5.0 linux/amd64; diagnostico /tmp/MRE instalação 8jz90qlm/Usuário teste/FabricaDeRegras/diagnostico-3177294929
+2026-12-11T13:40:50Z VERIFICACAO APROVADA: /tmp/MRE instalação 8jz90qlm/Usuário teste/FabricaDeRegras/v31.5.0-2075889078/FabricaDeRegras/FabricaDeRegras
+Integração Linux com fonte e runtime existente: instalação, atualização, corrupção, ausência, smoke reprovado e verificação ativa OK.

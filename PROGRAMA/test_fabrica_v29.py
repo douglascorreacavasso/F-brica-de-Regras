@@ -31,9 +31,9 @@ class TestFabrica(unittest.TestCase):
         for i in range(10):w.write(np.full((32,32,3),i*20,dtype=np.uint8))
         w.release();r=analisar(p);self.assertTrue(r['perfil']['primeiro_quadro_decodificado']);self.assertAlmostEqual(r['perfil']['duracao'],1)
     def test_persistencia_exportacao(self):
-        a=analisar(self.arquivo('a.txt','Se A então B'));b=Banco(self.p/'db.sqlite');self.assertEqual(b.salvar(a),b.salvar(a));self.assertEqual(b.resumo(),{'analises':1,'regras':1});b=Banco(self.p/'db.sqlite');b.exportar(self.p/'saida.json');r=json.loads((self.p/'saida.json').read_text());self.assertFalse(r['autorizacao_automatica']);self.assertEqual(r['regras'][0]['hash'],hash_obj(r['regras'][0]['conteudo']))
+        a=analisar(self.arquivo('a.txt','Se A então B'));b=Banco(self.p/'db.sqlite');self.assertEqual(b.salvar(a),b.salvar(a));self.assertEqual(b.resumo(),{'analises':1,'regras':1});b=Banco(self.p/'db.sqlite');b.exportar(self.p/'saida.json');r=json.loads((self.p/'saida.json').read_text(encoding="utf-8"));self.assertFalse(r['autorizacao_automatica']);self.assertEqual(r['regras'][0]['hash'],hash_obj(r['regras'][0]['conteudo']))
     def test_versionamento(self):
-        a=analisar(self.arquivo('a.txt','Se A então B'));b=Banco(self.p/'db.sqlite');b.salvar(a);a['regras'][0]['aviso']='nova evidencia';b.salvar(a);b.exportar(self.p/'s.json');r=json.loads((self.p/'s.json').read_text());self.assertEqual([x['versao'] for x in r['regras']],[1,2])
+        a=analisar(self.arquivo('a.txt','Se A então B'));b=Banco(self.p/'db.sqlite');b.salvar(a);a['regras'][0]['aviso']='nova evidencia';b.salvar(a);b.exportar(self.p/'s.json');r=json.loads((self.p/'s.json').read_text(encoding="utf-8"));self.assertEqual([x['versao'] for x in r['regras']],[1,2])
     def test_entrada_invalida(self):
         with self.assertRaises(ValueError):analisar(self.arquivo('x.exe','x'))
     def test_duplicados(self):

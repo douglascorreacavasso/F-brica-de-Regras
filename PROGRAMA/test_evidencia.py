@@ -20,7 +20,7 @@ class TestEvidencia(unittest.TestCase):
         self.assertLess(limite_wilson(3,3),limite_wilson(30,30));self.assertEqual(limite_wilson(0,10),0)
     def test_temporal_integrado(self):
         with tempfile.TemporaryDirectory() as d:
-            p=Path(d)/'eventos.json';p.write_text(json.dumps([dict(caso=str(i),atividade=a,ordem=j) for i in range(8) for j,a in enumerate('ACB')]));a=analisar(p);self.assertTrue(any(r['tipo']=='temporal_resposta' and r['condicao']=='A' and r['conclusao']=='B' for r in a['regras']));b=Banco(Path(d)/'db');b.salvar(a);b.exportar(Path(d)/'exp.json');e=json.loads((Path(d)/'exp.json').read_text());self.assertFalse(e['autorizacao_automatica']);self.assertTrue(any(r['conteudo']['tipo']=='temporal_precedencia' for r in e['regras']))
+            p=Path(d)/'eventos.json';p.write_text(json.dumps([dict(caso=str(i),atividade=a,ordem=j) for i in range(8) for j,a in enumerate('ACB')]));a=analisar(p);self.assertTrue(any(r['tipo']=='temporal_resposta' and r['condicao']=='A' and r['conclusao']=='B' for r in a['regras']));b=Banco(Path(d)/'db');b.salvar(a);b.exportar(Path(d)/'exp.json');e=json.loads((Path(d)/'exp.json').read_text(encoding="utf-8"));self.assertFalse(e['autorizacao_automatica']);self.assertTrue(any(r['conteudo']['tipo']=='temporal_precedencia' for r in e['regras']))
     def test_orcamento(self):
         e=[dict(caso=str(i),atividade=a,ordem=j) for i in range(8) for j,a in enumerate('AB')];self.assertEqual(temporais(e,'o',1),([],0,False))
 if __name__=='__main__':unittest.main()

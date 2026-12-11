@@ -1,0 +1,48 @@
+name: Windows — validar instalador local
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'instalador/local/**'
+      - 'scripts/build-local-windows.py'
+      - 'PROGRAMA/**'
+      - '.github/workflows/windows-local.yml'
+permissions:
+  contents: read
+jobs:
+  validar:
+    runs-on: windows-2025
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar e validar o binário entregue
+        shell: pwsh
+        run: |
+          $exe=Join-Path $PWD 'downloads\Instalar-MRE-Windows-x64.exe'
+          $expected=((Get-Content downloads/SHA256-Windows.txt -Encoding ascii).Split(' ')[0]).ToLowerInvariant()
+          if ((Get-FileHash $exe -Algorithm SHA256).Hash.ToLowerInvariant() -ne $expected) { throw 'Hash incorreto' }
+          & $exe --no-launch
+          if ($LASTEXITCODE -ne 0) { throw 'Falha na instalação local' }
+          & $exe --verify
+          if ($LASTEXITCODE -ne 0) { throw 'Falha na verificação instalada' }
+          & $exe --no-launch --private-runtime
+          if ($LASTEXITCODE -ne 0) { throw 'Falha na instalação do runtime privado' }
+          & $exe --verify
+          if ($LASTEXITCODE -ne 0) { throw 'Falha no autoteste com runtime privado' }
+      - name: Recolher diagnóstico
+        if: always()
+        shell: pwsh
+        run: |
+          $base=Join-Path $env:LOCALAPPDATA 'FabricaDeRegras\instalacao-local'
+          New-Item -ItemType Directory -Force diagnostico | Out-Null
+          if (Test-Path $base) {
+            Copy-Item (Join-Path $base '*.log') diagnostico -ErrorAction SilentlyContinue
+            Copy-Item (Join-Path $base 'ativo.json') diagnostico -ErrorAction SilentlyContinue
+            Get-ChildItem (Join-Path $base 'versoes') -Filter autoteste.json -Recurse -ErrorAction SilentlyContinue | ForEach-Object { Copy-Item $_.FullName (Join-Path $PWD ('diagnostico/' + $_.Directory.Name + '.json')) }
+          }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: diagnostico-instalacao-local
+          path: diagnostico/
+          if-no-files-found: warn

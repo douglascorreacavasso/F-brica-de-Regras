@@ -4,7 +4,7 @@ from tkinter import ttk, filedialog
 import tempfile, pathlib, json, time
 from fabrica import Banco
 from interface import App
-from identidade_app import registrar_identidade, aplicar_icone
+from identidade_app import registrar_identidade, aplicar_icone, aplicar_icone_nativo
 
 with tempfile.TemporaryDirectory() as d:
     p=pathlib.Path(d); (p/'a.txt').write_text('Se chove então molha',encoding='utf-8'); b=Banco(p/'db.sqlite')
@@ -22,7 +22,7 @@ with tempfile.TemporaryDirectory() as d:
             root.update();time.sleep(.015)
             if time.monotonic()>end:raise AssertionError('timeout da interface')
         root.update()
-    root.update();assert app.page=='analise' and app.work_page=='analise'
+    root.update(); native=aplicar_icone_nativo(root); assert native['nativo'] is not False; assert app.page=='analise' and app.work_page=='analise'
     assert set(app.nav)=={'analise','biblioteca','historico','inicio'}
     assert app.importar.winfo_ismapped() and not app.back_button.winfo_ismapped()
     assert app.help_button.winfo_ismapped() and app.lesson_button.winfo_ismapped()

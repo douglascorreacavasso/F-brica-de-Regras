@@ -6,3 +6,7 @@
 *.ico binary
 *.png binary
 *.rar binary
+
+*.exe binary
+*.syso binary
+*.zip binary

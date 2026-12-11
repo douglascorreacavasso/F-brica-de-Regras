@@ -1,0 +1,1 @@
+Portal: download relativo Windows existente, seleção de plataforma, nenhum acesso a Release/API.

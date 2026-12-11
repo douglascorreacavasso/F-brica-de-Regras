@@ -35,7 +35,7 @@ def self_test(report):
         data = json.loads((p/'export.json').read_text(encoding='utf-8'))
         assert banco.resumo()['analises'] == 5 and banco.resumo()['regras'] >= 1
         assert data['autorizacao_automatica'] is False
-        from identidade_app import registrar_identidade, aplicar_icone, APP_ID
+        from identidade_app import registrar_identidade, aplicar_icone, aplicar_icone_nativo, APP_ID
         identidade = registrar_identidade()
         if sys.platform == 'win32':
             import ctypes
@@ -45,11 +45,25 @@ def self_test(report):
             ptr=ctypes.c_wchar_p(); assert fn(ctypes.byref(ptr))==0
             try: assert ptr.value==APP_ID
             finally: ctypes.windll.ole32.CoTaskMemFree(ctypes.cast(ptr,ctypes.c_void_p))
-        root = tkinter.Tk(); root.withdraw(); aplicar_icone(root); root.update_idletasks(); root.destroy()
+        root = tkinter.Tk(); root.withdraw()
+        try:
+            aplicar_icone(root)
+            root.title('Fábrica de Regras — verificação do ícone')
+            try: aplicar_icone_nativo(root)
+            except OSError: pass  # A verificação obrigatória ocorre com a janela visível.
+            root.deiconify(); root.update()
+            native = aplicar_icone_nativo(root)
+            if sys.platform == 'win32':
+                assert native['small'] and native['big'] and native['shell_readback']
+                root.withdraw(); root.update(); root.deiconify(); root.update()
+                restored = aplicar_icone_nativo(root)
+                assert restored['small'] and restored['big'] and restored['shell_readback']
+                native['remapeamento_confirmado'] = True
+        finally: root.destroy()
         from laboratorio import CENARIOS, executar_cenario
         beta = {key: executar_cenario(key)['automatico'] for key,*_ in CENARIOS}
         assert all(x=='aprovado' for x in beta.values()), beta
-        result = {'ok': True, 'analises': 5, 'regras': banco.resumo()['regras'], 'modalidades': ['texto','imagem','wav','flac','video'], 'tk': True, 'app_id_registrado': identidade, 'icone_aplicado': True, 'laboratorio': beta}
+        result = {'ok': True, 'analises': 5, 'regras': banco.resumo()['regras'], 'modalidades': ['texto','imagem','wav','flac','video'], 'tk': True, 'app_id_registrado': identidade, 'icone_tk_aplicado': True, 'icone_nativo': native, 'laboratorio': beta}
     Path(report).write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding='utf-8')
 
 

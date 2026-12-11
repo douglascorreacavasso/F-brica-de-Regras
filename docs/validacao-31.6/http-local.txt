@@ -1,0 +1,4 @@
+127.0.0.1 - - [11/Dec/2026 13:59:39] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 13:59:39] "GET /instalacao.html HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 13:59:39] "GET /downloads/Instalar-MRE-Windows-x64.exe HTTP/1.1" 200 -
+HTTP 200 para o instalador real; bytes e SHA-256 coincidem; links locais das duas páginas presentes.

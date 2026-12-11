@@ -1,0 +1,1 @@
+25 arquivos Python PROGRAMA preservados byte a byte; identidade_app.py: apenas VERSION.

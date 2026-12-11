@@ -1,0 +1,26 @@
+25 arquivos Python idênticos; identidade_app.py mudou somente a versão.
+bancada.py
+bancada_v30.py
+bancada_v31.py
+bancada_v31_direcionada.py
+descoberta.py
+desktop.py
+estresse_10mil.py
+estresse_governanca.py
+estresse_meta.py
+evidencia.py
+fabrica.py
+interface.py
+laboratorio.py
+mcr_melhorias.py
+meta.py
+mfo.py
+mrc.py
+mre.py
+test_descoberta.py
+test_evidencia.py
+test_fabrica_v29.py
+test_interface_virtual.py
+test_laboratorio.py
+test_motores_v28_1.py
+teste_cuda.py

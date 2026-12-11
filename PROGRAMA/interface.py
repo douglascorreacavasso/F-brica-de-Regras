@@ -4,7 +4,7 @@ import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
 from pathlib import Path
 from fabrica import analisar, EXT
-from identidade_app import registrar_identidade, aplicar_icone, VERSION
+from identidade_app import registrar_identidade, aplicar_icone, aplicar_icone_nativo, VERSION
 from laboratorio import CENARIOS, executar_cenario, salvar_relatorio, preparar
 
 BG='#14121b'; SIDE='#1b1725'; CARD='#211c2d'; BORDER='#3c334d'; GOLD='#e9c37a'; FG='#f5f1fa'; MUTED='#bdb3cc'; PURPLE='#6546a0'; GREEN='#8bd7b0'
@@ -242,9 +242,24 @@ class App:
         self.root.destroy()
 
 def abrir(banco):
-    ident=registrar_identidade(); root=tk.Tk()
-    try:aplicar_icone(root)
-    except (tk.TclError,OSError) as e:print('Ícone indisponível:',e)
+    ident=registrar_identidade(); root=tk.Tk(); root.withdraw()
+    aviso=None
+    try: aplicar_icone(root)
+    except (tk.TclError,OSError) as e: aviso=str(e)
     app=App(root,banco)
-    if ident is False:app.status.set('Aviso: Windows não registrou a identidade da barra de tarefas.')
+    try: aplicar_icone_nativo(root)
+    except OSError: pass  # HWND pode ainda não estar disponível enquanto oculto.
+    root.deiconify(); root.update_idletasks()
+    try: aplicar_icone_nativo(root)
+    except OSError as e: aviso=str(e)
+    if ident is False or aviso:
+        app.status.set('Aviso de identidade Windows: '+(aviso or 'AppUserModelID não registrado'))
+    def restaurar_icone(event):
+        if event.widget is root:
+            def conferir():
+                if not root.winfo_exists(): return
+                try: aplicar_icone_nativo(root)
+                except OSError as e: app.status.set('Aviso de identidade Windows: '+str(e))
+            root.after_idle(conferir)
+    if ident is not None: root.bind('<Map>',restaurar_icone,add='+')
     root.mainloop()

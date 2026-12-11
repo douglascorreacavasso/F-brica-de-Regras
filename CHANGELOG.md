@@ -1,3 +1,33 @@
+## 31.6.0 — correção do instalador local
+
+- Inclusão do instalador online Windows x64 real no ZIP; remoção do redirecionamento para Release inexistente.
+- Código embutido, launcher, perfis isolados, hash oficial de Python, testes e log local.
+- Portal com download relativo real e estado explícito de plataformas não homologadas.
+
+# MRE 31.4.0 — candidata de recuperação
+
+## 31.5.0 — candidata de homologação
+Extração ZIP/TAR protegida e limitada, preservação de links POSIX internos, versão ativa transacional, verificação sem rede, testes de rollback e integração Linux com runtime existente. Publicação automática bloqueada; matriz nativa pendente.
+
+- Perfis isolados e alternativas de dependências, UTF-8 explícito, verificação de runtime.
+- Recuperador independente com SHA-256, tentativas de rede limitadas, instalação isolada e dois autotestes.
+- Portal não oferece DEB anterior sem homologação.
+- Matriz nativa e bloqueios de publicação; homologação real pendente.
+
+# 31.3.0 — Distribuição multiplataforma
+
+- Portal com index.js na raiz e seleção de sistema; Release única com Windows, Linux e dois Macs.
+- DEB real com dependências APT; workflows e verificação por plataforma.
+- Motores, modo normal e aula preservados.
+
+## 31.2.1 — Correção da identidade Windows
+
+- Ícone explícito na janela existente e nos HWNDs externos via WM_SETICON, com leitura de volta via WM_GETICON.
+- Identidade e recurso do ícone no Shell (IPropertyStore), com leitura de volta.
+- Launcher prioriza executável local compilado; modo fonte continua disponível.
+- Teste de distribuição Windows exige os dois ícones nativos e propriedades do Shell confirmadas.
+- Nenhum motor, banco, modo aula ou tela operacional removido. Homologação visual Windows pendente.
+
 # Histórico de versões
 
 ## 31.2.0 — trabalho direto, ajuda e aula opcionais (11/12/2026)

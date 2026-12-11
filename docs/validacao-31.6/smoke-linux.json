@@ -1,0 +1,29 @@
+{
+  "ok": true,
+  "analises": 5,
+  "regras": 1,
+  "modalidades": [
+    "texto",
+    "imagem",
+    "wav",
+    "flac",
+    "video"
+  ],
+  "tk": true,
+  "app_id_registrado": null,
+  "icone_tk_aplicado": true,
+  "icone_nativo": {
+    "plataforma": "nao-windows",
+    "nativo": null
+  },
+  "laboratorio": {
+    "texto": "aprovado",
+    "numero": "aprovado",
+    "grafo": "aprovado",
+    "tempo": "aprovado",
+    "imagem": "aprovado",
+    "audio": "aprovado",
+    "video": "aprovado",
+    "erro": "aprovado"
+  }
+}

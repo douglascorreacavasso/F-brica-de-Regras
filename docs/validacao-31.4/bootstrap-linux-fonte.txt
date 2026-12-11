@@ -1,0 +1,3 @@
+2026-12-11T13:15:43Z Instalacao 31.4.0 linux/amd64; diagnostico /tmp/tmp.vIZsfqnUOo/home/FabricaDeRegras/diagnostico-157963640
+2026-12-11T13:15:43Z SHA-256 validado: FabricaDeRegras-Linux-x64-portable.tar.gz
+2026-12-11T13:15:46Z INSTALACAO VERIFICADA: /tmp/tmp.vIZsfqnUOo/home/FabricaDeRegras/v31.4.0-3852961019/FabricaDeRegras/FabricaDeRegras

@@ -1,0 +1,12 @@
+{
+  "schema": "mcrmeta.knowledge.v1",
+  "patterns": [
+    {"id": "SEQUENCIA_IDENTIFICADA_MINERADOR_A", "description": "Semente numerica; NAO declaracao de descoberta comprovada", "values": [0, 4, 1, 5, 2, 6, 3], "target": null}
+  ],
+  "recipes": [
+    {"id": "receita_minerador_B_1", "ops": ["diff", "detrend"], "description": "Operacoes DSL seguras; primeiro submetidas ao benchmark"}
+  ],
+  "rules": [
+    {"id": "regra_externa_1", "expression": "variacao = valor_atual - valor_anterior", "status": "candidata", "description": "Metadado, nunca executado como codigo"}
+  ]
+}

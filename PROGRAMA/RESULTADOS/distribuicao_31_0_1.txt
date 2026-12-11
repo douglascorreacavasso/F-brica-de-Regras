@@ -1,0 +1,26 @@
+........................................................
+----------------------------------------------------------------------
+Ran 56 tests in 0.606s
+
+OK
+GUI virtual: abertura, importacao por botao, persistencia e exportacao OK
+{
+  "ok": true,
+  "analises": 5,
+  "regras": 1,
+  "modalidades": [
+    "texto",
+    "imagem",
+    "wav",
+    "flac",
+    "video"
+  ],
+  "tk": true
+}
+Smoke test reforçado: vídeo decodificado e FLAC válido: OK
+HTML: ambas as páginas, links locais, viewport e contato verificados estaticamente.
+Workflow: YAML válido e release dependente do build (verificação estática).
+Arquivos anteriores de PROGRAMA, original_mcr e ORIGINAL_INTEGRAL preservados byte a byte, exceto interface.py (ícone).
+ICO multirresolução: [(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)]
+JavaScript: URLs verificadas em dois contextos simulados (Node).
+Limites: Chromium bloqueou navegação por política do ambiente; layout visual responsivo não homologado. Windows EXE/instalação/Release não executados neste Linux.

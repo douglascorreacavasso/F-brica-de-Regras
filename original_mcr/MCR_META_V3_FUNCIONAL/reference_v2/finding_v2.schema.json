@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MCR-META Finding v2 - Example hardened gate",
+  "type": "object",
+  "required": ["schema_version", "finding_id", "title", "status", "pattern_type", "evidence", "validation", "methods", "source_manifest_hash"],
+  "properties": {
+    "schema_version": {"const":"2.0"},
+    "finding_id":{"type":"string","minLength":1},
+    "title":{"type":"string","minLength":1},
+    "status":{"enum":["observado","hipotese","suportado","confirmado","refutado","nao_localizado"]},
+    "pattern_type":{"type":"string"},
+    "source_manifest_hash":{"type":"string","pattern":"^[0-9a-f]{64}$"},
+    "evidence":{"type":"array","items":{"type":"object","required":["source_ref","source_sha256","kind"],"properties":{"source_ref":{"type":"string","minLength":1},"source_sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"},"kind":{"enum":["observed","derived","synthetic"]}},"additionalProperties":false}},
+    "methods":{"type":"array","items":{"type":"string"}},
+    "validation":{"type":"object","required":["independent_tests","holdout_pass","synthetic_only","leakage_checked"],"properties":{"independent_tests":{"type":"array","items":{"type":"string"},"uniqueItems":true},"holdout_pass":{"type":"boolean"},"synthetic_only":{"type":"boolean"},"leakage_checked":{"type":"boolean"}},"additionalProperties":false}
+  },
+  "allOf":[{"if":{"properties":{"status":{"const":"confirmado"}}},"then":{"properties":{"evidence":{"minItems":1},"methods":{"minItems":1},"validation":{"properties":{"independent_tests":{"minItems":2},"holdout_pass":{"const":true},"synthetic_only":{"const":false},"leakage_checked":{"const":true}}}}}}],
+  "additionalProperties":false
+}

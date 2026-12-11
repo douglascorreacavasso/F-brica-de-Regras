@@ -1,0 +1,66 @@
+{
+  "versao": "31.1.0",
+  "ambiente": "Linux virtual Xvfb",
+  "testes_unitarios_integracao": {
+    "aprovados": 58,
+    "executados": 58
+  },
+  "gui": {
+    "navegacao": true,
+    "importacao": true,
+    "biblioteca": true,
+    "historico": true,
+    "exportacao": true,
+    "limpar_painel_preserva_banco": true,
+    "oito_cenarios": true,
+    "salvar_exemplo": true,
+    "avaliacao_manual": true,
+    "relatorio": true,
+    "isolamento": true,
+    "rolagem_home_960x680": true
+  },
+  "smoke": {
+    "ok": true,
+    "analises": 5,
+    "regras": 1,
+    "modalidades": [
+      "texto",
+      "imagem",
+      "wav",
+      "flac",
+      "video"
+    ],
+    "tk": true,
+    "app_id_registrado": null,
+    "icone_aplicado": true,
+    "laboratorio": {
+      "texto": "aprovado",
+      "numero": "aprovado",
+      "grafo": "aprovado",
+      "tempo": "aprovado",
+      "imagem": "aprovado",
+      "audio": "aprovado",
+      "video": "aprovado",
+      "erro": "aprovado"
+    }
+  },
+  "motores_preservados": [
+    "mre.py",
+    "mfo.py",
+    "mrc.py",
+    "meta.py",
+    "mcr_melhorias.py",
+    "descoberta.py",
+    "evidencia.py",
+    "fabrica.py",
+    "bancada.py",
+    "bancada_v30.py",
+    "bancada_v31.py",
+    "bancada_v31_direcionada.py"
+  ],
+  "original_sha256": "163ffe42327eb092fa845ca19a07db260ef9e4396d9cd1f48d795623984c4147",
+  "links_relativos": true,
+  "windows_exe_compilado": false,
+  "barra_tarefas_windows_homologada": false,
+  "bancada_100mil_reexecutada": false
+}

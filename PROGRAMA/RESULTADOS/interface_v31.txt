@@ -1,0 +1,1 @@
+GUI virtual: abertura, importacao por botao, persistencia e exportacao OK

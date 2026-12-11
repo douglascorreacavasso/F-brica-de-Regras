@@ -1,0 +1,16 @@
+# Material privado/histórico integral: preservado no ZIP, não publicar sem revisão
+/ORIGINAL_INTEGRAL/
+# Artefatos e dados locais
+/.venv/
+/build/
+/dist/
+/releases/
+__pycache__/
+*.py[cod]
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+.pytest_cache/
+
+/FabricaDeRegras.spec

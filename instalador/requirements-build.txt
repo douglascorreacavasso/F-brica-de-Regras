@@ -1,0 +1,6 @@
+numpy==1.26.4
+scipy==1.13.1
+Pillow==11.3.0
+opencv-python==4.11.0.86
+soundfile==0.13.1
+pyinstaller==6.15.0

@@ -1,0 +1,63 @@
+name: Windows — validar e gerar instalador
+on:
+  workflow_dispatch:
+    inputs:
+      publicar:
+        description: Publicar Release v31.2.0 (somente após os testes)
+        type: boolean
+        default: false
+  push:
+    tags: ['v31.2.0']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          architecture: x64
+      - name: Dependências
+        run: python -m pip install -r instalador/requirements-build.txt
+      - name: Testes de regressão
+        working-directory: PROGRAMA
+        run: python -m unittest test_evidencia test_descoberta test_fabrica_v29 test_motores_v28_1 test_laboratorio
+      - name: Testar navegação e modos opcionais
+        working-directory: PROGRAMA
+        run: python test_interface_virtual.py
+      - name: Garantir Inno Setup
+        shell: pwsh
+        run: |
+          if (-not (Get-Command ISCC.exe -ErrorAction SilentlyContinue) -and -not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) {
+            choco install innosetup --yes --no-progress
+            if ($LASTEXITCODE -ne 0) { throw 'Falha ao instalar Inno Setup' }
+          }
+      - name: Compilar e testar executável
+        run: ./scripts/build-windows.ps1 -SkipInstall
+      - name: Testar instalação e desinstalação
+        run: ./scripts/test-installer.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FabricaDeRegras-Windows-x64
+          path: releases/*
+          if-no-files-found: error
+  release:
+    needs: build
+    if: github.ref == 'refs/tags/v31.2.0' || (github.event_name == 'workflow_dispatch' && inputs.publicar)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: FabricaDeRegras-Windows-x64
+          path: releases
+      - name: Publicar versão verificada
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release create v31.2.0 releases/* --target "$GITHUB_SHA" --title 'Fábrica de Regras 31.2.0' --notes 'Instalador Windows x64 sem assinatura digital. Testes automatizados executados no runner Windows. Consulte README e SHA256SUMS.txt.'

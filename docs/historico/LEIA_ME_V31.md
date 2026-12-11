@@ -1,0 +1,26 @@
+# MRE 31.0 — Fábrica de Regras
+Evolução incremental da MRE30. Instalação e operação: LEIA_ME_V29.md e LEIA_ME_V30.md. Material original preservado integralmente em ORIGINAL_INTEGRAL. Programa local Python 3.10+; sem serviço remoto obrigatório.
+
+## Mudanças
+- `evidencia.py`: validação de identidade tipada em grafos (int e string distintos, booleanos e IDs inválidos recusados, IDs duplicados ambíguos e arestas relacionadas excluídos), ordenação decimal exata de eventos, exclusão de casos com eventos inválidos/empates entre atividades, mineração temporal de resposta e precedência com suporte por caso, contraexemplos, casos sem ativação separados, limite inferior Wilson descritivo, orçamento de processamento. Função de biblioteca `verificar_evidencia` distingue confirmações, refutações explícitas, conflitos e desconhecidos; não integrada ainda a um corpus externo de fatos negativos.
+- `descoberta.py`: sucessão usa casos validados, corrige falsa sequência criada por omissão de evento inválido. `fabrica.py`: usa validação de grafo, mineração temporal automática e exportação via banco existente. Interface: atualização de título e descrição, não redesign completo.
+- Formatos de grafo anteriores continuam aceitos para IDs válidos; IDs numéricos e textuais agora não são colapsados. Perfis incluem nos_invalidos e ids_ambiguos. Arestas inválidas não entram na mineração. Limite de 10 mil arestas válidas amostradas, 200 candidatos temporais, orçamento nominal de 200 mil eventos por hipótese agregados. Se houver truncamento, observar avisos. Eventos são registros com caso, atividade, ordem. Casos sem identificador não podem ser associados; logs incompletos ou amostrados podem enviesar resultados. Resposta A→B: cada A tem B posterior; precedência A→B: cada B tem A anterior. Ao menos 6 casos ativados e cobertura observada >=80% para proposta. O intervalo Wilson é descritivo e pressupõe independência para interpretação inferencial; não prova validade externa. Todos novos candidatos permanecem não autorizados.
+
+## Pesquisa consultada e aplicação
+- AnyBURL https://link.springer.com/article/10.1007/s00778-023-00800-5 — caminhos e identidade de variáveis; referência para expansão relacional, sem implementar o algoritmo de amostragem completo.
+- AMIE 3 https://pmc.ncbi.nlm.nih.gov/articles/PMC7250613/ — mundo aberto e evidências; função de biblioteca separa desconhecido de refutado, sem implementar PCA.
+- Popper https://link.springer.com/article/10.1007/s10994-020-05934-z e Noisy Popper https://arxiv.org/abs/2201.03702 — contraexemplos e aprendizado robusto; contraexemplos temporais explícitos, sem novo solver ILP/MaxSAT.
+- MAXSYNTH https://www.cambridge.org/core/journals/theory-and-practice-of-logic-programming/article/towards-probabilistic-inductive-logic-programming-with-neurosymbolic-inference-and-relaxation/4091CAFE3696A005D0758B8F42986311 — MDL para evolução futura, não implementado nesta rodada.
+- SHACL https://www.w3.org/TR/shacl/ — inspiração para integridade estrutural de grafo; não é processador RDF SHACL.
+- Declare https://www.sciencedirect.com/science/article/abs/pii/S0169023X2500103X — resposta, precedência, não contar satisfação vazia como evidência; implementadas duas restrições, não minerador Declare completo.
+- GroupShuffleSplit https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GroupShuffleSplit.html — referência de validação por grupo; preservado holdout por valor anterior, novos testes externos por entidade ainda pendentes.
+- Metamorfismo https://casrai.org/guides/property-based-testing — invariantes, oráculos independentes, permutação e duplicação; ver bancada.
+Nenhum software externo acima foi incorporado integralmente; módulos próprios, sem código copiado desses projetos.
+
+## Evidência executada
+Rodada direcionada: 100 mil ciclos, 5 verificadores novos por ciclo e 12 anteriores a cada 100 ciclos: 512.000 verificações aprovadas. Preservada em RESULTADOS/bancada_v31_direcionada.json. Rodada completa subsequente: 100 mil ciclos, 17 verificadores por ciclo, 1.700.000 verificações aprovadas, zero falhas registradas. Retomada a partir de 66 mil ciclos após timeout. As duas rodadas têm sementes sobrepostas; não interpretar como 200 mil casos independentes. 56 testes unitários/integração aprovados. Ver RESULTADOS/testes_v31.txt, bancada_v31.json, interface_v31.txt. Correções feitas antes da rodada final; nenhuma falha final requereu reescrita entre ciclos. Verificadores programáticos, não agentes LLM. Cobertura parcial de propriedades, não garantia universal.
+
+Reproduzir a partir de PROGRAMA: `python bancada_v31.py --ciclos 100000 --workers 4 --saida RESULTADOS/nova_rodada_v31.json`; `--retomar` exige hash e meta iguais. Suíte: configurar PYTHONPATH com ../original_mcr/MCR_META_V3_FUNCIONAL e `python -m unittest test_evidencia test_descoberta test_fabrica_v29 test_motores_v28_1`.
+
+## Limites
+Sem novos benchmarks externos de qualidade da indução, sem integração real com NERAEL, sem homologação Windows/GPU, sem teste semântico multimodal profundo; sem atualização GitHub. Interface testada em tela virtual Linux. Material-base original não foi minerado integralmente. Banco histórico preservado; nenhuma migração automática de candidatos antigos. Tempo acumulado da bancada conta intervalos registrados nos checkpoints, não todo tempo de trabalho.

@@ -1,0 +1,230 @@
+{
+  "name": "MCR-META: auditoria adversarial de criterios/validadores, nao do motor completo",
+  "seed": 20261110,
+  "cycles": 10000,
+  "categories": 25,
+  "elapsed_seconds": 12.18,
+  "policies_activated": [
+    "checkpoint_corrompido",
+    "ciclo_grafo",
+    "colisao_identificador",
+    "data_ambigua",
+    "duplicata_multifonte",
+    "excel_cache_vazio",
+    "excel_expressao_equivalente",
+    "excel_falsa_equivalencia",
+    "fantasma_complexidade",
+    "fantasma_sem_generalizacao",
+    "fuso_horario",
+    "injecao_em_celula",
+    "janelas_sobrepostas",
+    "join_muitos_para_muitos",
+    "json_path_colisao",
+    "motivo_amplitude_transformada",
+    "multiplas_hipoteses",
+    "nulo_nao_e_zero",
+    "orcamento_gpu",
+    "paradoxo_agregacao",
+    "periodo_amostragem_irregular",
+    "semente_nao_e_prova",
+    "unidades_incompativeis",
+    "vazamento_futuro",
+    "vazamento_treino_teste"
+  ],
+  "totals": {
+    "naive_bad": 10000,
+    "defense_pass": 10000,
+    "defense_fail": 0
+  },
+  "per_category": {
+    "duplicata_multifonte": {
+      "cycles": 400,
+      "naive_broken": 400,
+      "defended_pass": 400,
+      "defended_fail": 0,
+      "adapted_at": 1
+    },
+    "colisao_identificador": {
+      "cycles": 400,
+      "naive_broken": 400,
+      "defended_pass": 400,
+      "defended_fail": 0,
+      "adapted_at": 2
+    },
+    "unidades_incompativeis": {
+      "cycles": 400,
+      "naive_broken": 400,
+      "defended_pass": 400,
+      "defended_fail": 0,
+      "adapted_at": 3
+    },
+    "fuso_horario": {
+      "cycles": 400,
+      "naive_broken": 400,
+      "defended_pass": 400,
+      "defended_fail": 0,
+      "adapted_at": 4
+    },
+    "data_ambigua": {
+      "cycles": 400,
+      "naive_broken": 400,
+      "defended_pass": 400,
+      "defended_fail": 0,
+      "adapted_at": 5
+    },
+    "join_muitos_para_muitos": {
+      "cycles": 400,
+      "naive_broken": 400,
+      "defended_pass": 400,
+      "defended_fail": 0,
+      "adapted_at": 6
+    },
+    "excel_cache_vazio": {
+      "cycles": 400,
+      "naive_broken": 400,
+      "defended_pass": 400,
+      "defended_fail": 0,
+      "adapted_at": 7
+    },
+    "excel_expressao_equivalente": {
+      "cycles": 400,
+      "naive_broken": 400,
+      "defended_pass": 400,
+      "defended_fail": 0,
+      "adapted_at": 8
+    },
+    "excel_falsa_equivalencia": {
+      "cycles": 400,
+      "naive_broken": 400,
+      "defended_pass": 400,
+      "defended_fail": 0,
+      "adapted_at": 9
+    },
+    "vazamento_futuro": {
+      "cycles": 400,
+      "naive_broken": 400,
+      "defended_pass": 400,
+      "defended_fail": 0,
+      "adapted_at": 10
+    },
+    "vazamento_treino_teste": {
+      "cycles": 400,
+      "naive_broken": 400,
+      "defended_pass": 400,
+      "defended_fail": 0,
+      "adapted_at": 11
+    },
+    "janelas_sobrepostas": {
+      "cycles": 400,
+      "naive_broken": 400,
+      "defended_pass": 400,
+      "defended_fail": 0,
+      "adapted_at": 12
+    },
+    "semente_nao_e_prova": {
+      "cycles": 400,
+      "naive_broken": 400,
+      "defended_pass": 400,
+      "defended_fail": 0,
+      "adapted_at": 13
+    },
+    "fantasma_complexidade": {
+      "cycles": 400,
+      "naive_broken": 400,
+      "defended_pass": 400,
+      "defended_fail": 0,
+      "adapted_at": 14
+    },
+    "fantasma_sem_generalizacao": {
+      "cycles": 400,
+      "naive_broken": 400,
+      "defended_pass": 400,
+      "defended_fail": 0,
+      "adapted_at": 15
+    },
+    "nulo_nao_e_zero": {
+      "cycles": 400,
+      "naive_broken": 400,
+      "defended_pass": 400,
+      "defended_fail": 0,
+      "adapted_at": 16
+    },
+    "periodo_amostragem_irregular": {
+      "cycles": 400,
+      "naive_broken": 400,
+      "defended_pass": 400,
+      "defended_fail": 0,
+      "adapted_at": 17
+    },
+    "ciclo_grafo": {
+      "cycles": 400,
+      "naive_broken": 400,
+      "defended_pass": 400,
+      "defended_fail": 0,
+      "adapted_at": 18
+    },
+    "checkpoint_corrompido": {
+      "cycles": 400,
+      "naive_broken": 400,
+      "defended_pass": 400,
+      "defended_fail": 0,
+      "adapted_at": 19
+    },
+    "motivo_amplitude_transformada": {
+      "cycles": 400,
+      "naive_broken": 400,
+      "defended_pass": 400,
+      "defended_fail": 0,
+      "adapted_at": 20
+    },
+    "json_path_colisao": {
+      "cycles": 400,
+      "naive_broken": 400,
+      "defended_pass": 400,
+      "defended_fail": 0,
+      "adapted_at": 21
+    },
+    "injecao_em_celula": {
+      "cycles": 400,
+      "naive_broken": 400,
+      "defended_pass": 400,
+      "defended_fail": 0,
+      "adapted_at": 22
+    },
+    "orcamento_gpu": {
+      "cycles": 400,
+      "naive_broken": 400,
+      "defended_pass": 400,
+      "defended_fail": 0,
+      "adapted_at": 23
+    },
+    "multiplas_hipoteses": {
+      "cycles": 400,
+      "naive_broken": 400,
+      "defended_pass": 400,
+      "defended_fail": 0,
+      "adapted_at": 24
+    },
+    "paradoxo_agregacao": {
+      "cycles": 400,
+      "naive_broken": 400,
+      "defended_pass": 400,
+      "defended_fail": 0,
+      "adapted_at": 25
+    }
+  },
+  "schema_checks": {
+    "v1_permits_false_confirm": true,
+    "v2_rejects_false_confirm": true,
+    "v2_accepts_valid_example": true
+  },
+  "invariants_all_pass": true,
+  "limits": [
+    "Validadores executados; nao existe implementacao completa de ingestao massiva e descoberta recursiva",
+    "CUDA nao testado (GPU NVIDIA indisponivel neste ambiente)",
+    "Nao houve 10.000 deliberacoes de LLMs; cada ciclo e um caso adversarial de codigo",
+    "Defesas sao heuristicas programadas, nao descoberta automatica geral de novas defesas",
+    "As geracoes adversariais cobrem somente 25 familias predefinidas",
+    "Correcoes v2 propostas carecem de validacao em dados reais da pasta do usuario"
+  ]
+}

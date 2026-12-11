@@ -1,0 +1,80 @@
+{
+  "versao": "MRE31",
+  "hash_codigo": "53c784078ee4aca327b99ddae157201cf33380cd677679b612b92c385bb6d3a7",
+  "ciclos_concluidos": 100000,
+  "meta": 100000,
+  "ataques": {
+    "oraculo_logico": {
+      "executados": 1000,
+      "passaram": 1000
+    },
+    "permutacao": {
+      "executados": 1000,
+      "passaram": 1000
+    },
+    "governanca": {
+      "executados": 1000,
+      "passaram": 1000
+    },
+    "tipos": {
+      "executados": 1000,
+      "passaram": 1000
+    },
+    "equivalencia_binaria": {
+      "executados": 1000,
+      "passaram": 1000
+    },
+    "regressao_governanca": {
+      "executados": 1000,
+      "passaram": 1000
+    },
+    "regressao_receitas": {
+      "executados": 1000,
+      "passaram": 1000
+    },
+    "grafo_oraculo": {
+      "executados": 1000,
+      "passaram": 1000
+    },
+    "composicao_relacional": {
+      "executados": 1000,
+      "passaram": 1000
+    },
+    "sequencias_isoladas": {
+      "executados": 1000,
+      "passaram": 1000
+    },
+    "limiares_holdout": {
+      "executados": 1000,
+      "passaram": 1000
+    },
+    "evidencia_invalida": {
+      "executados": 1000,
+      "passaram": 1000
+    },
+    "identidade_grafo": {
+      "executados": 100000,
+      "passaram": 100000
+    },
+    "temporal_oraculo": {
+      "executados": 100000,
+      "passaram": 100000
+    },
+    "ordem_exata_e_caso_invalido": {
+      "executados": 100000,
+      "passaram": 100000
+    },
+    "mundo_aberto": {
+      "executados": 100000,
+      "passaram": 100000
+    },
+    "incerteza_e_orcamento": {
+      "executados": 100000,
+      "passaram": 100000
+    }
+  },
+  "falhas": [],
+  "offset_v30": 50000,
+  "semente_nova": 932817,
+  "segundos_acumulados": 8.002
+}

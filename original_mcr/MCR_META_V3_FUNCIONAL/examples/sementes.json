@@ -1,0 +1,10 @@
+{
+  "seeds": [
+    {
+      "id": "PADRAO_IDENTIFICADO_PELO_USUARIO",
+      "description": "Sequencia conhecida que deve ser pesquisada com escala e deslocamento de amplitude",
+      "values": [2, 5, 3, 9, 4, 1, 6],
+      "target": null
+    }
+  ]
+}

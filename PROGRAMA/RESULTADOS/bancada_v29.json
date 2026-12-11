@@ -1,0 +1,39 @@
+{
+  "versao": "MRE29",
+  "hash_codigo": "30db5fe4170715ea17b147638e8cb4ddb1beefbf828b96df88125ff27da26e29",
+  "ciclos_concluidos": 10000,
+  "ataques": {
+    "oraculo_logico": {
+      "executados": 10000,
+      "passaram": 10000
+    },
+    "permutacao": {
+      "executados": 10000,
+      "passaram": 10000
+    },
+    "governanca": {
+      "executados": 10000,
+      "passaram": 10000
+    },
+    "tipos": {
+      "executados": 10000,
+      "passaram": 10000
+    },
+    "equivalencia_binaria": {
+      "executados": 10000,
+      "passaram": 10000
+    },
+    "regressao_governanca": {
+      "executados": 10000,
+      "passaram": 10000
+    },
+    "regressao_receitas": {
+      "executados": 10000,
+      "passaram": 10000
+    }
+  },
+  "falhas": [],
+  "meta": 10000,
+  "parado": false,
+  "segundos_sessao": 2.775
+}

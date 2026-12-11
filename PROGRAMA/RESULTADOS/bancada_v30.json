@@ -1,0 +1,60 @@
+{
+  "versao": "MRE30",
+  "hash_codigo": "69af27aa1a78829cf4b40f49bafb05ac202710b4850756001050926c904b5e3d",
+  "ciclos_concluidos": 50000,
+  "meta": 50000,
+  "ataques": {
+    "oraculo_logico": {
+      "executados": 50000,
+      "passaram": 50000
+    },
+    "permutacao": {
+      "executados": 50000,
+      "passaram": 50000
+    },
+    "governanca": {
+      "executados": 50000,
+      "passaram": 50000
+    },
+    "tipos": {
+      "executados": 50000,
+      "passaram": 50000
+    },
+    "equivalencia_binaria": {
+      "executados": 50000,
+      "passaram": 50000
+    },
+    "regressao_governanca": {
+      "executados": 50000,
+      "passaram": 50000
+    },
+    "regressao_receitas": {
+      "executados": 50000,
+      "passaram": 50000
+    },
+    "grafo_oraculo": {
+      "executados": 50000,
+      "passaram": 50000
+    },
+    "composicao_relacional": {
+      "executados": 50000,
+      "passaram": 50000
+    },
+    "sequencias_isoladas": {
+      "executados": 50000,
+      "passaram": 50000
+    },
+    "limiares_holdout": {
+      "executados": 50000,
+      "passaram": 50000
+    },
+    "evidencia_invalida": {
+      "executados": 50000,
+      "passaram": 50000
+    }
+  },
+  "falhas": [],
+  "offset_anterior": 10000,
+  "semente_nova": 387731,
+  "segundos_sessao": 1.676
+}

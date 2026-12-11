@@ -1,0 +1,4 @@
+Resultados de execucao real sobre fontes sinteticas, em novembro de 2026.
+Os caminhos /mnt/data/ referem-se somente ao ambiente da execucao.
+NAO sao evidencias transportaveis; gere novo relatorio em seu computador
+executando 'mcr-meta run --config examples/configuracao.json'.

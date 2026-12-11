@@ -1,2 +1,2 @@
-// Nome proposto para o repositório; personalize se usar domínio próprio ou abrir localmente.
-const MRE_CONFIG = {owner:'douglascorreacavasso', repo:'FABRICA-DE-REGRAS', tag:'v31.2.0'};
+/* Compatibilidade histórica: o portal ativo usa index.js e nenhum link de Release presumido. */
+const MRE_CONFIG = Object.freeze({owner:'douglascorreacavasso',repo:'F-brica-de-Regras'});

@@ -13,4 +13,7 @@ subprocess.run(['go','build','-trimpath','-ldflags=-s -w -H=windowsgui','-o',str
 out=root/'downloads'/'Instalar-MRE-Windows-x64.exe';out.parent.mkdir(exist_ok=True)
 subprocess.run(['go','build','-trimpath','-ldflags=-s -w','-o',str(out),'./cmd/setup'],cwd=src,env=env,check=True)
 (root/'downloads'/'SHA256-Windows.txt').write_text(hashlib.sha256(out.read_bytes()).hexdigest()+'  '+out.name+'\n',encoding='ascii')
+# Keep the end-user entry point and the compatibility copy byte-identical.
+shutil.copy2(out,root/'Instalar_Windows.exe')
+assert (root/'Instalar_Windows.exe').read_bytes()==out.read_bytes()
 print(out, out.stat().st_size)

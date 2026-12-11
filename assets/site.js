@@ -1,11 +1,9 @@
+/* Compatibilidade para páginas antigas. Nunca inventar URL de binário. */
 (function(){
-  const cfg={...MRE_CONFIG};
-  const host=location.hostname;
-  const first=location.pathname.split('/').filter(Boolean)[0];
-  if(host.endsWith('.github.io') && first && !first.includes('.')) {cfg.owner=host.slice(0,-10);cfg.repo=first;}
-  const base='https://github.com/'+encodeURIComponent(cfg.owner)+'/'+encodeURIComponent(cfg.repo);
-  document.querySelectorAll('[data-url]').forEach(a=>{
-    const type=a.dataset.url;
-    a.href=type==='repo'?base:type==='releases'?base+'/releases':type==='checksum'?base+'/releases/download/'+cfg.tag+'/SHA256SUMS.txt':base+'/releases/download/'+cfg.tag+'/FabricaDeRegras-Setup-x64.exe';
-  });
+ const base='https://github.com/douglascorreacavasso/F-brica-de-Regras';
+ document.querySelectorAll('[data-url]').forEach(a=>{
+  if(a.dataset.url==='repo'){a.href=base;return;}
+  a.removeAttribute('href');a.removeAttribute('download');a.setAttribute('aria-disabled','true');
+  a.title='Consulte a página atual de instalação. Nenhuma Release foi presumida.';
+ });
 })();

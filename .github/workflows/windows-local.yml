@@ -12,6 +12,7 @@ on:
       - 'index.en.html'
       - 'instalacao.html'
       - 'scripts/test-portal.js'
+      - 'scripts/test-download-local.py'
       - 'scripts/build-local-windows.py'
       - 'PROGRAMA/**'
       - '.github/workflows/windows-local.yml'
@@ -27,6 +28,7 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/test-portal.js
+      - run: python -X utf8 scripts/test-download-local.py
       - name: Instalar e validar o binário entregue
         shell: pwsh
         run: |

@@ -4,6 +4,7 @@ import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
 from pathlib import Path
 from fabrica import analisar, EXT
+from uso_do_grafo import UsoDoGrafo
 from identidade_app import registrar_identidade, aplicar_icone, aplicar_icone_nativo, VERSION
 from laboratorio import CENARIOS, executar_cenario, salvar_relatorio, preparar
 
@@ -23,6 +24,14 @@ def descricao_regra(r):
     elif isinstance(c,list): c=' + '.join(map(str,c))
     return f'{texto_valor(c)}  →  {texto_valor(k)}'
 
+def uso_do_banco(banco):
+    # Grafo de uso em arquivo próprio, ao lado do banco de regras; as regras não mudam.
+    return UsoDoGrafo(Path(banco.caminho).with_name('grafo-aprendizado.sqlite'),'Fábrica de Regras')
+def aprender_analise(banco,caminho,analise):
+    # tipo do arquivo --analisar--> achou regra ou não; nunca o nome nem o conteúdo
+    tipo=analise['perfil']['tipo'] if analise else (EXT.get(Path(caminho).suffix.lower(),'desconhecido'))
+    achou=bool(analise and analise['regras'])
+    uso_do_banco(banco).passo('analisar:'+tipo,achou,origem='arquivo',destino='regras' if achou else ('sem_regras' if analise else 'erro'))
 class App:
     def __init__(self,root,banco):
         self.root=root; self.banco=banco; self.q=queue.Queue(); self.busy=False; self.guide_busy=False; self.resultados=[]; self.beta={}; self.scenario=0; self.page=None; self.work_page='analise'; self.nav={}; self.importar=None; self.analysis_selection=None; self.session_stats=tk.StringVar(master=root,value='0 arquivos  •  0 regras  •  0 erros')
@@ -140,8 +149,8 @@ class App:
         def work():
             try:
                 for p in paths:
-                    try:a=analisar(p,alvo);self.banco.salvar(a);self.q.put(('analysis',(p,a,None)))
-                    except Exception as e:self.q.put(('analysis',(p,None,str(e))))
+                    try:a=analisar(p,alvo);self.banco.salvar(a);aprender_analise(self.banco,p,a);self.q.put(('analysis',(p,a,None)))
+                    except Exception as e:aprender_analise(self.banco,p,None);self.q.put(('analysis',(p,None,str(e))))
             finally:self.q.put(('done',None))
         threading.Thread(target=work,daemon=True).start()
     def exportar(self):

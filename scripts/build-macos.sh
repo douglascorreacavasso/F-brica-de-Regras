@@ -5,7 +5,7 @@ arch=$(uname -m); version=$(cat VERSION)
 case "$arch" in arm64|x86_64) ;; *) exit 1;; esac
 mkdir -p releases
 py=${MRE_BUILD_PYTHON:-python}
-"$py" -m PyInstaller --noconfirm --clean --onedir --windowed --name FabricaDeRegras --osx-bundle-identifier br.edu.opet.douglas.fabrica-regras --icon assets/icone.icns --add-data 'assets:assets' --paths PROGRAMA --collect-all soundfile --collect-all _soundfile_data PROGRAMA/desktop.py
+"$py" -m PyInstaller --noconfirm --clean --onedir --windowed --name FabricaDeRegras --osx-bundle-identifier br.edu.opet.douglas.fabrica-regras --icon assets/icone.icns --add-data 'assets:assets' --paths PROGRAMA --collect-all soundfile --collect-all _soundfile_data --exclude-module pkg_resources --exclude-module setuptools PROGRAMA/desktop.py
 app="$PWD/dist/FabricaDeRegras.app"
 # Verifica o executável dentro do bundle antes de criar o instalador.
 "$app/Contents/MacOS/FabricaDeRegras" --self-test "$PWD/dist/smoke-mac.json"

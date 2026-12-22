@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 py=${MRE_BUILD_PYTHON:-python}; mkdir -p releases
-"$py" -m PyInstaller --noconfirm --clean --onedir --name FabricaDeRegras --add-data 'assets:assets' --paths PROGRAMA --collect-all soundfile --collect-all _soundfile_data PROGRAMA/desktop.py
+"$py" -m PyInstaller --noconfirm --clean --onedir --name FabricaDeRegras --add-data 'assets:assets' --paths PROGRAMA --collect-all soundfile --collect-all _soundfile_data --exclude-module pkg_resources --exclude-module setuptools PROGRAMA/desktop.py
 work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
 cp -a dist/FabricaDeRegras "$work/"
 tar -C "$work" -czf releases/FabricaDeRegras-Linux-x64-portable.tar.gz FabricaDeRegras

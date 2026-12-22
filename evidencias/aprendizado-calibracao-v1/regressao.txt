@@ -1,0 +1,6 @@
+...............................................................
+----------------------------------------------------------------------
+Ran 63 tests in 10.302s
+
+OK
+EVIDENCIA_REGRAS {"train": 48, "holdout": 36, "train_families": ["x0", "and2", "xor2", "or2", "random", "and3"], "holdout_families": ["equal2", "xor3", "majority", "atmost1", "mixed", "random-holdout"], "positivos_holdout": 6, "brier_meta": 0.42153932206990696, "brier_prevalencia": 0.14973958333333334, "brier_calibracao_empirica": 0.14034201988487705, "brier_neural": 0.14226444339990005, "capacity": 28, "growth": [{"update": 78, "from": 8, "to": 12}, {"update": 170, "from": 12, "to": 16}, {"update": 234, "from": 16, "to": 20}, {"update": 298, "from": 20, "to": 24}, {"update": 368, "from": 24, "to": 28}], "data": "synthetic boolean families; labels native MRE validation"}

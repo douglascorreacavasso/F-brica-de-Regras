@@ -36,7 +36,7 @@ class App:
     def __init__(self,root,banco):
         self.root=root; self.banco=banco; self.q=queue.Queue(); self.busy=False; self.guide_busy=False; self.resultados=[]; self.beta={}; self.scenario=0; self.page=None; self.work_page='analise'; self.nav={}; self.importar=None; self.analysis_selection=None; self.session_stats=tk.StringVar(master=root,value='0 arquivos  •  0 regras  •  0 erros')
         root.title(f'Fábrica de Regras | MRE {VERSION}'); root.geometry('1240x800'); root.minsize(960,680); root.configure(bg=BG)
-        self.status=tk.StringVar(value='Pronto • processamento local'); self.alvo=tk.StringVar(value='rotulo'); self.stats=tk.StringVar(); self.s=ttk.Style(root); self.s.theme_use('clam')
+        self.status=tk.StringVar(value='Pronto • processamento local'); self.alvo=tk.StringVar(value='rotulo'); self.neural=tk.BooleanVar(value=False); self.stats=tk.StringVar(); self.s=ttk.Style(root); self.s.theme_use('clam')
         s=self.s; s.configure('.',font=('Segoe UI',10),background=BG,foreground=FG,fieldbackground=CARD,bordercolor=BORDER,lightcolor=BORDER,darkcolor=BORDER); s.configure('TButton',background=CARD,padding=(11,8),foreground=FG,borderwidth=1); s.map('TButton',background=[('disabled',SIDE),('active','#44305f')],foreground=[('disabled','#87799a')]); s.configure('Primary.TButton',background=PURPLE,foreground='white',font=('Segoe UI',10,'bold')); s.map('Primary.TButton',background=[('disabled',SIDE),('active','#8059bd')]); s.configure('Nav.TButton',background=SIDE,anchor='w',padding=(13,12),borderwidth=0); s.configure('Selected.Nav.TButton',background='#463064',foreground=GOLD,anchor='w',padding=(13,12),borderwidth=0); s.configure('Treeview',background=CARD,fieldbackground=CARD,foreground=FG,rowheight=30,borderwidth=0); s.configure('Treeview.Heading',background='#38274e',foreground=GOLD,padding=7); s.map('Treeview',background=[('selected','#5c4088')]); s.configure('TProgressbar',troughcolor=SIDE,background=GOLD); s.configure('TEntry',padding=6); s.configure('TCombobox',fieldbackground=CARD,foreground=FG,background='#44305f',arrowcolor=GOLD,padding=4); s.map('TCombobox',fieldbackground=[('readonly',CARD)],foreground=[('readonly',FG)],selectbackground=[('readonly',CARD)],selectforeground=[('readonly',FG)]); s.configure('Vertical.TScrollbar',background='#44305f',troughcolor=SIDE,arrowcolor=GOLD,bordercolor=BORDER); root.option_add('*TCombobox*Listbox.background',CARD); root.option_add('*TCombobox*Listbox.foreground',FG); root.option_add('*TCombobox*Listbox.selectBackground',PURPLE)
         self.side=tk.Frame(root,bg=SIDE,width=202); self.side.pack(side='left',fill='y'); self.side.pack_propagate(False)
         brand=tk.Frame(self.side,bg=SIDE); brand.pack(fill='x',padx=18,pady=(21,24));
@@ -100,6 +100,7 @@ class App:
         self.lbl(self.body,'Descoberta de regras e relações a partir dos seus dados locais.',11,MUTED).pack(anchor='w',pady=(0,10))
         c=self.card(self.body);c.pack(fill='x',pady=(0,10));self.lbl(c,'Nova análise',14,FG,CARD,True).pack(anchor='w');self.lbl(c,'Texto · Tabelas · Grafos · Imagens · Áudio · Vídeo     |     Até 64 MiB por arquivo',10,MUTED,CARD).pack(anchor='w',pady=(3,10))
         row=tk.Frame(c,bg=CARD);row.pack(fill='x'); self.importar=self.btn(row,'Importar e analisar',self.import_files,True);self.importar.pack(side='left');self.lbl(row,'Campo-alvo (tabelas)',10,MUTED,CARD).pack(side='left',padx=(14,0));ttk.Entry(row,textvariable=self.alvo,width=13).pack(side='left',padx=6)
+        ttk.Checkbutton(c,text='Calibrador neural experimental (consultivo)',variable=self.neural).pack(anchor='w',pady=(5,0))
         if self.busy:self.importar.state(['disabled'])
         row=tk.Frame(self.body,bg=BG);row.pack(fill='x',pady=(2,6));self.lbl(row,'Resultados da sessão',13,FG,bold=True).pack(side='left');self.btn(row,'Limpar painel',self.clear_results).pack(side='right');self.btn(row,'Exportar banco',self.exportar).pack(side='right',padx=6)
         strip=tk.Frame(self.body,bg=SIDE,padx=10,pady=6);strip.pack(fill='x',pady=(0,6));tk.Label(strip,textvariable=self.session_stats,bg=SIDE,fg=GOLD,anchor='w',font=('Segoe UI',10,'bold')).pack(side='left');self.lbl(strip,'Banco local · candidatos',9,MUTED,SIDE).pack(side='right')
@@ -124,6 +125,8 @@ class App:
             lines+=[f"• {NOMES.get(r['tipo'],r['tipo'])}: {descricao_regra(r)}",f"  Estado do motor: {r.get('estado','candidato')} | sem autorização automática"]
             for k in ['suporte','amostra','violacoes','acerto_balanceado_holdout','cobertura_observada','aviso']:
                 if k in r:lines.append(f'  {k}: {texto_valor(r[k])}')
+        if a.get('aprendizado_experimental'):
+            x=a['aprendizado_experimental']; lines+=['','CALIBRADOR NEURAL EXPERIMENTAL',f"Estado: {x.get('estado')} | estimativa: {x.get('estimativa')}",'A avaliação original tem autoridade. Não é autorização.']
         if a['avisos']:lines+=['','AVISOS']+a['avisos']
         return '\n'.join(lines)
     def fill_results(self,latest=False):
@@ -145,11 +148,15 @@ class App:
         if self.busy:return
         paths=filedialog.askopenfilenames(title='Selecione arquivos para analisar')
         if not paths:return
-        self.busy=True; self.importar.state(['disabled']); self.status.set(f'Analisando {len(paths)} arquivo(s)…'); alvo=self.alvo.get().strip() or 'rotulo'
+        self.busy=True; self.importar.state(['disabled']); self.status.set(f'Analisando {len(paths)} arquivo(s)…'); alvo=self.alvo.get().strip() or 'rotulo'; neural=self.neural.get()
+        calibrador=None
+        if neural:
+            from calibrador_neural import Calibrador
+            calibrador=Calibrador(Path(self.banco.caminho).with_name('grafo-aprendizado.sqlite'))
         def work():
             try:
                 for p in paths:
-                    try:a=analisar(p,alvo);self.banco.salvar(a);aprender_analise(self.banco,p,a);self.q.put(('analysis',(p,a,None)))
+                    try:a=analisar(p,alvo,calibrador=calibrador);self.banco.salvar(a);aprender_analise(self.banco,p,a);self.q.put(('analysis',(p,a,None)))
                     except Exception as e:aprender_analise(self.banco,p,None);self.q.put(('analysis',(p,None,str(e))))
             finally:self.q.put(('done',None))
         threading.Thread(target=work,daemon=True).start()

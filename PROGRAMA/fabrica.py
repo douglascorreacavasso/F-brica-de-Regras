@@ -43,11 +43,11 @@ def candidatos_estruturais(registros, origem):
     n=len(registros); cont=Counter(k for r in registros for k in r)
     return [{'tipo':'restricao_observada','condicao':'registro do conjunto','conclusao':f'campo {k} presente','suporte':c,'amostra':n,'estado':'candidato','origem':origem,'aviso':'regularidade amostral, nao regra universal'} for k,c in sorted(cont.items()) if c==n and n>=2][:200]
 
-def analisar(caminho, rotulo='rotulo', semente=11):
+def analisar(caminho, rotulo='rotulo', semente=11, calibrador=None, grupo=None):
     p=Path(caminho); tipo=EXT.get(p.suffix.lower(),'desconhecido')
     if not p.is_file(): raise ValueError('Arquivo inexistente')
     if p.stat().st_size>MAX_BYTES: raise ValueError('Arquivo acima do limite de 64 MiB; divida em amostras')
-    origem=arquivo_hash(p); perfil={'arquivo':p.name,'sha256':origem,'tipo':tipo,'bytes':p.stat().st_size}; regras=[]; registros=[]; avisos=[]
+    origem=arquivo_hash(p); perfil={'arquivo':p.name,'sha256':origem,'tipo':tipo,'bytes':p.stat().st_size}; regras=[]; registros=[]; avisos=[]; aprendizado=None
     if tipo=='texto':
         txt=p.read_text(encoding='utf-8-sig'); linhas=txt.splitlines(); perfil.update(linhas=len(linhas),palavras=len(txt.split()))
         for i,l in enumerate(linhas):
@@ -97,6 +97,9 @@ def analisar(caminho, rotulo='rotulo', semente=11):
                 ex=[({k:bool_csv(v) for k,v in r.items() if k!=rotulo},bool_csv(r[rotulo])) for r in registros]
                 h=MotorRegras(semente).induzir(ex,conclusao=rotulo)
                 if h:
+                    if calibrador is not None:
+                        try: aprendizado=calibrador.aprender(ex,h,grupo if grupo is not None else origem,semente)
+                        except Exception: avisos.append('Calibrador neural experimental indisponivel; resultado MRE preservado')
                     regras.append({'tipo':'proposicional','regra':asdict(h.regra),'estado':h.estado,'acerto_treino':h.acerto_treino,'acerto_holdout':h.acerto_holdout,'contraexemplos':h.contrarios[:100],'total_contraexemplos':len(h.contrarios),'origem':origem,'semente':semente,'aviso':h.aviso})
                 else: avisos.append('Exemplos insuficientes para inducao')
             except ValueError as e: avisos.append('Inducao nao executada: '+str(e))
@@ -148,7 +151,9 @@ def analisar(caminho, rotulo='rotulo', semente=11):
         finally: cap.release()
         avisos.append('Metadados e ate 12 quadros amostrados; analise temporal semantica ainda nao integrada')
     else: raise ValueError('Formato nao suportado: '+p.suffix)
-    return {'perfil':perfil,'regras':regras,'avisos':avisos,'versao':'MRE-31.0'}
+    r={'perfil':perfil,'regras':regras,'avisos':avisos,'versao':'MRE-31.0'}
+    if calibrador is not None:r['aprendizado_experimental']=aprendizado
+    return r
 
 class Banco:
     def __init__(self,caminho):
@@ -180,13 +185,17 @@ class Banco:
         with self.con() as c: return {'analises':c.execute('SELECT COUNT(*) FROM analises').fetchone()[0],'regras':c.execute('SELECT COUNT(*) FROM regras').fetchone()[0]}
 
 def main():
-    ap=argparse.ArgumentParser(); ap.add_argument('arquivos',nargs='*'); ap.add_argument('--banco',default=str(Path.home()/'.fabrica_regras'/'regras.sqlite')); ap.add_argument('--rotulo',default='rotulo'); ap.add_argument('--exportar'); a=ap.parse_args(); b=Banco(a.banco)
+    ap=argparse.ArgumentParser(); ap.add_argument('arquivos',nargs='*'); ap.add_argument('--banco',default=str(Path.home()/'.fabrica_regras'/'regras.sqlite')); ap.add_argument('--rotulo',default='rotulo'); ap.add_argument('--exportar'); ap.add_argument('--calibrar-neural', action='store_true',help='calibrador consultivo; não autoriza regras'); ap.add_argument('--grupo-neural',help='grupo independente da fonte, opcional'); a=ap.parse_args(); b=Banco(a.banco)
     if not a.arquivos and not a.exportar:
         from interface import abrir
         abrir(b); return
     falhas=0
+    calibrador=None
+    if a.calibrar_neural:
+        from calibrador_neural import Calibrador
+        calibrador=Calibrador(Path(a.banco).with_name('grafo-aprendizado.sqlite'))
     for p in a.arquivos:
-        try: r=analisar(p,a.rotulo); b.salvar(r); print(serial(r))
+        try: r=analisar(p,a.rotulo,calibrador=calibrador,grupo=a.grupo_neural); b.salvar(r); print(serial(r))
         except Exception as e: print('ERRO',p,str(e)); falhas+=1
     if a.exportar: b.exportar(a.exportar)
     if falhas: raise SystemExit(1)

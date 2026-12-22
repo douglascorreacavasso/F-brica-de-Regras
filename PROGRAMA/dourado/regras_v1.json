@@ -1,0 +1,9 @@
+{
+ "casos": {
+  "grafo.json": "9c2b8c865e2e349619c3cb1cee21adbe7e260325c67bb18288c1230337bb04d8",
+  "reg.jsonl": "5974ea62e763ca1ffe0c55aadaccf8d9eb0d0a303baa6fbc237a6bbdd934ade2",
+  "tabela.csv": "307e7eb13b4ffff64c3f9e3192f1a3ddcb27287f279e538769ce413bdd74a015",
+  "texto.txt": "787f5aa3344776558ccfbd19feb7793abb8d0bb0444ea3a1b812338320306b09"
+ },
+ "versao_payload": 1
+}

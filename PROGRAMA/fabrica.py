@@ -6,6 +6,7 @@ from dataclasses import asdict
 from collections import Counter
 from contextlib import contextmanager
 from mre import MotorRegras
+from auditoria_promocao import chave,registro_rejeicao,valida_registro,grupos_split
 from descoberta import relacionais, sequencias, numericas
 from evidencia import grafo_validado, temporais
 MAX_BYTES = 64*1024*1024
@@ -97,7 +98,13 @@ def analisar(caminho, rotulo='rotulo', semente=11):
                 ex=[({k:bool_csv(v) for k,v in r.items() if k!=rotulo},bool_csv(r[rotulo])) for r in registros]
                 h=MotorRegras(semente).induzir(ex,conclusao=rotulo)
                 if h:
-                    regras.append({'tipo':'proposicional','regra':asdict(h.regra),'estado':h.estado,'acerto_treino':h.acerto_treino,'acerto_holdout':h.acerto_holdout,'contraexemplos':h.contrarios[:100],'total_contraexemplos':len(h.contrarios),'origem':origem,'semente':semente,'aviso':h.aviso})
+                    novar={'tipo':'proposicional','regra':asdict(h.regra),'estado':h.estado,'acerto_treino':h.acerto_treino,'acerto_holdout':h.acerto_holdout,'contraexemplos':h.contrarios[:100],'total_contraexemplos':len(h.contrarios),'origem':origem,'semente':semente,'aviso':h.aviso}
+                    if h.estado=='rejeitado':
+                        valid=[({k:v for k,v in a.items() if v is not None},r) for a,r in ex if r is not None]
+                        _,ho=grupos_split(valid,semente)
+                        cert=registro_rejeicao(h.regra,ho,origem,len(ho)) if ho else None
+                        novar['auditoria_rejeicao']=cert or registro_rejeicao(h.regra,valid,origem)
+                    regras.append(novar)
                 else: avisos.append('Exemplos insuficientes para inducao')
             except ValueError as e: avisos.append('Inducao nao executada: '+str(e))
     elif tipo=='imagem':
@@ -154,7 +161,7 @@ class Banco:
     def __init__(self,caminho):
         self.caminho=Path(caminho); self.caminho.parent.mkdir(parents=True,exist_ok=True)
         with self.con() as c:
-            c.executescript('''CREATE TABLE IF NOT EXISTS analises(id INTEGER PRIMARY KEY, data TEXT NOT NULL, hash TEXT UNIQUE NOT NULL, corpo TEXT NOT NULL); CREATE TABLE IF NOT EXISTS regras(id TEXT NOT NULL, versao INTEGER NOT NULL, hash TEXT UNIQUE NOT NULL, corpo TEXT NOT NULL, analise INTEGER NOT NULL REFERENCES analises(id), PRIMARY KEY(id,versao));''')
+            c.executescript('''CREATE TABLE IF NOT EXISTS analises(id INTEGER PRIMARY KEY, data TEXT NOT NULL, hash TEXT UNIQUE NOT NULL, corpo TEXT NOT NULL); CREATE TABLE IF NOT EXISTS regras(id TEXT NOT NULL, versao INTEGER NOT NULL, hash TEXT UNIQUE NOT NULL, corpo TEXT NOT NULL, analise INTEGER NOT NULL REFERENCES analises(id), PRIMARY KEY(id,versao)); CREATE TABLE IF NOT EXISTS rejeicoes(assinatura TEXT NOT NULL, prova_hash TEXT NOT NULL, corpo TEXT NOT NULL, PRIMARY KEY(assinatura,prova_hash));''')
     @contextmanager
     def con(self):
         c=sqlite3.connect(self.caminho,timeout=10)
@@ -167,9 +174,31 @@ class Banco:
         with self.con() as c:
             c.execute('BEGIN IMMEDIATE'); c.execute('INSERT OR IGNORE INTO analises(data,hash,corpo) VALUES(?,?,?)',(agora(),h,serial(a))); aid=c.execute('SELECT id FROM analises WHERE hash=?',(h,)).fetchone()[0]
             for r in a['regras']:
+                if r.get('tipo')=='proposicional':
+                    k=chave(r['regra'])
+                    if (r.get('estado') in ('validado','aprovado','publicado','validado_holdout') or r['regra'].get('estado') in ('validado','aprovado','publicado','validado_holdout')) and self._rejeitada_con(c,k):
+                        raise ValueError('Promoção bloqueada: regra previamente rejeitada, preserve o contraexemplo')
+                    if r.get('estado')=='rejeitado':
+                        cert=r.get('auditoria_rejeicao')
+                        if not cert: cert=registro_rejeicao(r['regra'],r.get('contraexemplos',[]),r.get('origem','indisponivel'))
+                        if cert and valida_registro(r['regra'],cert):
+                            c.execute('INSERT OR IGNORE INTO rejeicoes VALUES(?,?,?)',(k,hash_obj(cert),serial(cert)))
                 rh=hash_obj(r); ident=hash_obj({k:v for k,v in r.items() if k in ('tipo','condicao','conclusao','origem','localizador','regra')}); v=c.execute('SELECT COALESCE(MAX(versao),0)+1 FROM regras WHERE id=?',(ident,)).fetchone()[0]
                 c.execute('INSERT OR IGNORE INTO regras VALUES(?,?,?,?,?)',(ident,v,rh,serial(r),aid))
         return aid
+    @staticmethod
+    def _rejeitada_con(c,assinatura):
+        if c.execute('SELECT 1 FROM rejeicoes WHERE assinatura=?',(assinatura,)).fetchone():return True
+        # Histórico anterior permanece intacto e conta como bloqueio, sem alterar registros.
+        for (corpo,) in c.execute('SELECT corpo FROM regras'):
+            try:
+                r=json.loads(corpo)
+                if r.get('tipo')=='proposicional' and r.get('estado')=='rejeitado' and chave(r['regra'])==assinatura:return True
+            except (ValueError,TypeError,KeyError):raise ValueError('Histórico de regras inválido: promoção suspensa')
+        return False
+    def rejeitada(self,assinatura):
+        with self.con() as c:return self._rejeitada_con(c,assinatura)
+    def motor(self,semente=11):return MotorRegras(semente,memoria_rejeicoes=self.rejeitada)
     def exportar(self,p):
         with self.con() as c:
             c.execute('BEGIN')

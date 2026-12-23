@@ -18,6 +18,7 @@ import random
 from dataclasses import dataclass, field
 from enum import Enum
 from typing import Mapping, Sequence
+from auditoria_promocao import chave
 
 
 class Verdade(str, Enum):
@@ -91,8 +92,10 @@ class HipoteseRegra:
 
 
 class MotorRegras:
-    def __init__(self, semente=11):
+    def __init__(self, semente=11, memoria_rejeicoes=None):
         self.rng = random.Random(semente)
+        self.rejeitadas: set[str] = set()
+        self.memoria_rejeicoes = memoria_rejeicoes
         self.autorizadas: dict[str, str] = {}   # id -> assinatura do conteúdo autorizado
 
     # -------------------------------------------------------------- avaliação (V28, estendida para OU de termos)
@@ -114,12 +117,18 @@ class MotorRegras:
         return {(True,False): Verdade.VERDADEIRO, (False,True): Verdade.FALSO,
                 (False,False): Verdade.DESCONHECIDO, (True,True): Verdade.CONFLITANTE}[par]
 
+    def bloqueada(self, regra: Regra):
+        k = chave(regra)
+        return regra.estado == "rejeitado" or k in self.rejeitadas or (self.memoria_rejeicoes is not None and self.memoria_rejeicoes(k))
+
     def autorizar(self, regra: Regra):
         validar_regra(regra)
+        if self.bloqueada(regra):
+            raise ValueError("Regra rejeitada: nova hipótese e nova prova independentes necessárias")
         self.autorizadas[regra.id] = regra.assinatura()
 
     def autorizada(self, regra: Regra) -> bool:
-        return self.autorizadas.get(regra.id) == regra.assinatura()
+        return not self.bloqueada(regra) and self.autorizadas.get(regra.id) == regra.assinatura()
 
     def decidir(self, regras: Sequence[Regra], observacoes: Sequence[Observacao], acao: str, manifesto=None) -> str:
         """Semântica da V28.1 da outra IA (incorporada em 11/11): só vale regra cujo CONTEÚDO bate com o manifesto confiável;
@@ -132,7 +141,7 @@ class MotorRegras:
         ativos, ambiguos = [], []
         for r in regras:
             validar_regra(r)
-            if man.get(r.id) != r.assinatura() or r.estado not in ('validado', 'aprovado', 'publicado'):
+            if self.bloqueada(r) or man.get(r.id) != r.assinatura() or r.estado not in ('validado', 'aprovado', 'publicado'):
                 continue
             if r.conclusao not in (f'permitir:{acao}', f'proibir:{acao}'):
                 continue
@@ -273,6 +282,7 @@ class MotorRegras:
             estado = 'validado_holdout'
         else:
             estado = 'candidato'
+        if estado == "rejeitado": self.rejeitadas.add(chave(regra))
         return HipoteseRegra(regra, round(acc_tr, 4), None if acc_ho is None else round(acc_ho, 4), estado, contrarios)
 
     @staticmethod

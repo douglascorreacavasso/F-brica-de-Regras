@@ -1,4 +1,4 @@
-﻿param([switch]$SkipInstall)
+param([switch]$SkipInstall)
 $ErrorActionPreference = 'Stop'
 Set-Location (Join-Path $PSScriptRoot '..')
 function Check-Exit { if ($LASTEXITCODE -ne 0) { throw "Comando falhou: $LASTEXITCODE" } }
@@ -9,7 +9,8 @@ if (-not $SkipInstall) {
 } else { $python = if ($env:MRE_BUILD_PYTHON) { $env:MRE_BUILD_PYTHON } else { 'python' } }
 $env:PYTHONUTF8='1'; $env:PYTHONIOENCODING='utf-8'
 New-Item -ItemType Directory -Force releases | Out-Null
-& $python -m PyInstaller --noconfirm --clean --onedir --windowed --name FabricaDeRegras --icon assets/icone.ico --add-data 'assets;assets' --paths PROGRAMA --collect-all soundfile --collect-all _soundfile_data PROGRAMA/desktop.py
+if (!(Get-Command node.exe -ErrorAction SilentlyContinue)) { throw 'Node.js local necessário ao modo criativo CAIN' }
+& $python -m PyInstaller --noconfirm --clean --onedir --windowed --add-data 'PROGRAMA/bridge.cjs;.' --add-data 'PROGRAMA/vendor;vendor' --name FabricaDeRegras --icon assets/icone.ico --add-data 'assets;assets' --paths PROGRAMA --collect-all soundfile --collect-all _soundfile_data PROGRAMA/desktop.py
 Check-Exit
 $exe = Join-Path (Get-Location) 'dist\FabricaDeRegras\FabricaDeRegras.exe'
 $report = Join-Path (Get-Location) 'dist\smoke-build.json'
@@ -23,6 +24,7 @@ $native = (Get-Content $report -Raw -Encoding UTF8 | ConvertFrom-Json).icone_nat
 if (-not ($native.nativo -and $native.small -and $native.big -and $native.shell_readback -and $native.remapeamento_confirmado)) { throw 'Identidade nativa da janela ou Shell nao confirmada' }
 $iscc = Get-Command ISCC.exe -ErrorAction SilentlyContinue
 if ($iscc) { $compiler = $iscc.Source } else { $compiler = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe' }
+if (!(Test-Path $compiler)) { $compiler = Join-Path $env:LOCALAPPDATA 'Programs\Inno Setup 6\ISCC.exe' }
 if (-not (Test-Path $compiler)) { throw 'Instale Inno Setup 6 antes de compilar.' }
 $version = (Get-Content VERSION -Raw -Encoding UTF8).Trim()
 if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'VERSION invalida' }

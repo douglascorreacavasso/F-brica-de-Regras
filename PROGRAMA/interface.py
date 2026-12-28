@@ -3,6 +3,7 @@ import json, queue, threading, tempfile, shutil
 import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
 from pathlib import Path
+from creative_panel import open_panel
 from fabrica import analisar, EXT
 from uso_do_grafo import UsoDoGrafo
 from identidade_app import registrar_identidade, aplicar_icone, aplicar_icone_nativo, VERSION
@@ -100,6 +101,7 @@ class App:
         self.lbl(self.body,'Descoberta de regras e relações a partir dos seus dados locais.',11,MUTED).pack(anchor='w',pady=(0,10))
         c=self.card(self.body);c.pack(fill='x',pady=(0,10));self.lbl(c,'Nova análise',14,FG,CARD,True).pack(anchor='w');self.lbl(c,'Texto · Tabelas · Grafos · Imagens · Áudio · Vídeo     |     Até 64 MiB por arquivo',10,MUTED,CARD).pack(anchor='w',pady=(3,10))
         row=tk.Frame(c,bg=CARD);row.pack(fill='x'); self.importar=self.btn(row,'Importar e analisar',self.import_files,True);self.importar.pack(side='left');self.lbl(row,'Campo-alvo (tabelas)',10,MUTED,CARD).pack(side='left',padx=(14,0));ttk.Entry(row,textvariable=self.alvo,width=13).pack(side='left',padx=6)
+        self.cain_btn=self.btn(c,"Explorar com CAIN",lambda:open_panel(self.root,"regras"));self.cain_btn.pack(anchor="w",pady=5)
         if self.busy:self.importar.state(['disabled'])
         row=tk.Frame(self.body,bg=BG);row.pack(fill='x',pady=(2,6));self.lbl(row,'Resultados da sessão',13,FG,bold=True).pack(side='left');self.btn(row,'Limpar painel',self.clear_results).pack(side='right');self.btn(row,'Exportar banco',self.exportar).pack(side='right',padx=6)
         strip=tk.Frame(self.body,bg=SIDE,padx=10,pady=6);strip.pack(fill='x',pady=(0,6));tk.Label(strip,textvariable=self.session_stats,bg=SIDE,fg=GOLD,anchor='w',font=('Segoe UI',10,'bold')).pack(side='left');self.lbl(strip,'Banco local · candidatos',9,MUTED,SIDE).pack(side='right')

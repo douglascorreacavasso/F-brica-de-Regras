@@ -68,6 +68,9 @@ def self_test(report):
 
 
 def run():
+    if len(sys.argv)==3 and sys.argv[1]=="--cain-self-test":
+        from creative_qa import run as cain_qa
+        raise SystemExit(cain_qa("regras",sys.argv[2]))
     if len(sys.argv) == 3 and sys.argv[1] == '--self-test':
         self_test(sys.argv[2]); return
     if len(sys.argv) > 1:
